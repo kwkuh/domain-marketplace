@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AlertCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { LinkCard } from "@/components/LinkCard";
 
 const Shop = () => {
   const { username } = useParams();
@@ -60,10 +61,17 @@ const Shop = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="text-2xl font-bold">{data.title}</h1>
-      <p>{data.description}</p>
-      {/* Add more shop data rendering as needed */}
+    <div className="min-h-screen pt-16 bg-gradient-to-b from-green-50/50 to-white/50 dark:from-green-900/20 dark:to-black/20">
+      <div className="container max-w-2xl mx-auto px-4 py-8">
+        <div className="space-y-4 animate-fade-up">
+          <LinkCard
+            title={data.title}
+            url={data.url}
+            whatsapp_number={data.whatsapp_number}
+            message_template={data.message_template}
+          />
+        </div>
+      </div>
     </div>
   );
 };
