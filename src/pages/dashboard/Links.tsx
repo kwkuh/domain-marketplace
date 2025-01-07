@@ -37,9 +37,15 @@ const Links: FC = () => {
 
   const addLinkMutation = useMutation({
     mutationFn: async (newLink: LinkFormData) => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("User not authenticated");
+
       const { data, error } = await supabase
         .from("marketplace_links")
-        .insert([newLink])
+        .insert([{
+          ...newLink,
+          user_id: user.id
+        }])
         .select()
         .single();
 
