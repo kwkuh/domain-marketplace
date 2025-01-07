@@ -1,53 +1,64 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Link } from "react-router-dom";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, MessageCircle, Smartphone, Link as LinkIcon, BarChart } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { LinkCard } from "@/components/LinkCard";
 
 const Index = () => {
   const [url, setUrl] = useState("");
+  const [title, setTitle] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [messageTemplate, setMessageTemplate] = useState("Halo, saya tertarik dengan {product}");
   const [isLoading, setIsLoading] = useState(false);
+  const [links, setLinks] = useState<any[]>([]);
   const { toast } = useToast();
 
-  const handleShortenUrl = async (e: React.FormEvent) => {
+  const handleAddLink = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!url) {
+    if (!url || !title || !whatsappNumber) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Masukkan URL yang ingin dipersingkat",
+        description: "Mohon lengkapi semua field",
       });
       return;
     }
 
     setIsLoading(true);
     try {
-      const randomString = Math.random().toString(36).substring(7);
-      const { data: session } = await supabase.auth.getSession();
-      
-      const { error } = await supabase.from("marketplace_links").insert({
-        url: url,
-        platform: "shortener",
-        title: "Shortened URL",
-        user_id: session?.session?.user?.id || null,
-        whatsapp_number: "",
-        message_template: "Halo, saya tertarik dengan {product}",
-      });
+      const { data, error } = await supabase
+        .from("marketplace_links")
+        .insert({
+          url: url,
+          platform: "whatsapp",
+          title: title,
+          whatsapp_number: whatsappNumber,
+          message_template: messageTemplate,
+          user_id: null, // Since we're not using auth anymore
+        })
+        .select();
 
       if (error) throw error;
 
+      setLinks([...(data || []), ...links]);
       toast({
         title: "Berhasil!",
-        description: `Link berhasil dipersingkat: ${window.location.origin}/${randomString}`,
+        description: "Link berhasil ditambahkan",
       });
+      
+      // Reset form
       setUrl("");
+      setTitle("");
     } catch (error) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Gagal mempersingkat URL. Silakan coba lagi.",
+        description: "Gagal menambahkan link. Silakan coba lagi.",
       });
     } finally {
       setIsLoading(false);
@@ -66,10 +77,83 @@ const Index = () => {
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl">
             Buat toko WhatsApp profesional dalam hitungan menit. Kelola semua produk Anda dengan satu nomor WhatsApp.
           </p>
-          <Button size="lg" className="animate-pulse bg-green-600 hover:bg-green-700" asChild>
-            <Link to="/register">Mulai Gratis Sekarang 🚀</Link>
-          </Button>
         </section>
+
+        {/* Add Link Form Section */}
+        <section className="bg-white/50 backdrop-blur-sm py-20 dark:bg-black/20">
+          <div className="container mx-auto px-4 max-w-2xl">
+            <Card className="p-6">
+              <h2 className="text-2xl font-bold mb-6 text-center">Tambah Link Produk 🔗</h2>
+              <form onSubmit={handleAddLink} className="space-y-4">
+                <div>
+                  <Label htmlFor="title">Nama Produk</Label>
+                  <Input
+                    id="title"
+                    placeholder="Contoh: Sepatu Nike Air Max"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="url">Link Produk</Label>
+                  <Input
+                    id="url"
+                    type="url"
+                    placeholder="https://..."
+                    value={url}
+                    onChange={(e) => setUrl(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="whatsapp">Nomor WhatsApp</Label>
+                  <Input
+                    id="whatsapp"
+                    placeholder="628123456789"
+                    value={whatsappNumber}
+                    onChange={(e) => setWhatsappNumber(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="template">Template Pesan</Label>
+                  <Textarea
+                    id="template"
+                    placeholder="Gunakan {product} untuk nama produk"
+                    value={messageTemplate}
+                    onChange={(e) => setMessageTemplate(e.target.value)}
+                  />
+                </div>
+                <Button type="submit" disabled={isLoading} className="w-full bg-green-600 hover:bg-green-700">
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Memproses
+                    </>
+                  ) : (
+                    "Tambah Link"
+                  )}
+                </Button>
+              </form>
+            </Card>
+          </div>
+        </section>
+
+        {/* Links Display Section */}
+        {links.length > 0 && (
+          <section className="py-20 container mx-auto px-4">
+            <h2 className="text-2xl font-bold mb-6 text-center">Link Produk Anda 🛍️</h2>
+            <div className="grid gap-4 max-w-2xl mx-auto">
+              {links.map((link, index) => (
+                <LinkCard
+                  key={index}
+                  title={link.title}
+                  url={link.url}
+                  whatsapp_number={link.whatsapp_number}
+                  message_template={link.message_template}
+                />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Features Section */}
         <section className="bg-white/50 backdrop-blur-sm py-20 dark:bg-black/20">
@@ -106,89 +190,47 @@ const Index = () => {
           </div>
         </section>
 
-        {/* URL Shortener Section */}
-        <section className="bg-gradient-to-b from-white to-green-50 dark:from-gray-900 dark:to-green-900/20 py-20">
+        {/* Footer */}
+        <footer className="bg-gray-900 text-white py-12">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-8">Persingkat Link Produk Anda 🎯</h2>
-            <p className="text-center text-gray-600 dark:text-gray-300 mb-8">
-              Gratis! Persingkat link produk Anda sekarang juga. Daftar untuk mendapatkan custom URL.
-            </p>
-            <form onSubmit={handleShortenUrl} className="max-w-2xl mx-auto flex gap-4">
-              <Input
-                type="url"
-                placeholder="Masukkan link yang ingin dipersingkat..."
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                className="flex-grow"
-              />
-              <Button type="submit" disabled={isLoading} className="bg-green-600 hover:bg-green-700">
-                {isLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Memproses
-                  </>
-                ) : (
-                  "Persingkat"
-                )}
-              </Button>
-            </form>
+            <div className="grid md:grid-cols-4 gap-8">
+              <div>
+                <h3 className="text-xl font-bold mb-4">💬 WhatsApp Shop</h3>
+                <p className="text-gray-400">
+                  Platform terbaik untuk mengelola toko WhatsApp Anda dengan profesional.
+                </p>
+              </div>
+              <div>
+                <h4 className="font-semibold mb-4">Layanan</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>WhatsApp Shop</li>
+                  <li>Analytics</li>
+                  <li>Custom Domain</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold mb-4">Perusahaan</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>Tentang Kami</li>
+                  <li>Blog</li>
+                  <li>Kontak</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold mb-4">Legal</h4>
+                <ul className="space-y-2 text-gray-400">
+                  <li>Syarat & Ketentuan</li>
+                  <li>Kebijakan Privasi</li>
+                  <li>FAQ</li>
+                </ul>
+              </div>
+            </div>
+            <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+              <p>&copy; {new Date().getFullYear()} WhatsApp Shop Builder. All rights reserved.</p>
+            </div>
           </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-20 container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-6">Siap Untuk Memulai? 🎯</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-            Bergabunglah dengan ribuan penjual yang telah meningkatkan penjualan mereka dengan WhatsApp Shop Builder
-          </p>
-          <Button size="lg" className="animate-pulse bg-green-600 hover:bg-green-700" asChild>
-            <Link to="/register">Daftar Gratis Sekarang 🚀</Link>
-          </Button>
-        </section>
+        </footer>
       </div>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div>
-              <h3 className="text-xl font-bold mb-4">💬 WhatsApp Shop</h3>
-              <p className="text-gray-400">
-                Platform terbaik untuk mengelola toko WhatsApp Anda dengan profesional.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Layanan</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><Link to="/" className="hover:text-green-400 transition-colors">Link Shortener</Link></li>
-                <li><Link to="/register" className="hover:text-green-400 transition-colors">WhatsApp Shop</Link></li>
-                <li><Link to="/register" className="hover:text-green-400 transition-colors">Analytics</Link></li>
-                <li><Link to="/register" className="hover:text-green-400 transition-colors">Custom Domain</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Perusahaan</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><Link to="/about" className="hover:text-green-400 transition-colors">Tentang Kami</Link></li>
-                <li><Link to="/careers" className="hover:text-green-400 transition-colors">Karir</Link></li>
-                <li><Link to="/blog" className="hover:text-green-400 transition-colors">Blog</Link></li>
-                <li><Link to="/contact" className="hover:text-green-400 transition-colors">Kontak</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Legal</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><Link to="/terms" className="hover:text-green-400 transition-colors">Syarat & Ketentuan</Link></li>
-                <li><Link to="/privacy" className="hover:text-green-400 transition-colors">Kebijakan Privasi</Link></li>
-                <li><Link to="/faq" className="hover:text-green-400 transition-colors">FAQ</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; {new Date().getFullYear()} WhatsApp Shop Builder. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };
