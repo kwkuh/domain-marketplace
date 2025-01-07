@@ -4,17 +4,43 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2, Sparkles, Link as LinkIcon } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Loader2,
+  Sparkles,
+  Link as LinkIcon,
+  Bold,
+  Italic,
+  Smile,
+  ShoppingBag,
+  ThumbsUp,
+  Heart,
+  Star,
+} from "lucide-react";
 
 interface AddLinkFormProps {
   onSubmit: (linkData: any) => Promise<boolean>;
 }
 
+const MESSAGE_TEMPLATES = {
+  default: "Halo, saya tertarik dengan {product}",
+  formal: "Selamat pagi/siang/malam, saya ingin menanyakan tentang {product}",
+  promo: "Halo, apakah {product} masih tersedia? Saya tertarik dengan promonya",
+  detail: "Halo, bisa info detail dan harga untuk {product}?",
+  nego: "Halo, apakah harga {product} bisa nego?",
+};
+
 export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
   const [url, setUrl] = useState("");
   const [title, setTitle] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
-  const [messageTemplate, setMessageTemplate] = useState("Halo, saya tertarik dengan {product}");
+  const [messageTemplate, setMessageTemplate] = useState(MESSAGE_TEMPLATES.default);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -37,6 +63,19 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
     setIsLoading(false);
   };
 
+  const insertEmoji = (emoji: string) => {
+    setMessageTemplate((prev) => prev + emoji);
+  };
+
+  const formatText = (format: "bold" | "italic") => {
+    const formats = {
+      bold: "*",
+      italic: "_",
+    };
+    const marker = formats[format];
+    setMessageTemplate((prev) => `${prev}${marker}text${marker}`);
+  };
+
   return (
     <section className="bg-gradient-to-b from-green-50/50 to-white/50 dark:from-green-900/20 dark:to-black/20 backdrop-blur-lg py-12 md:py-20">
       <div className="container mx-auto px-4 max-w-2xl">
@@ -51,11 +90,11 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="title" className="text-lg font-bold text-green-700 dark:text-green-300">
-                Nama Produk
+                Produk Kamu
               </Label>
               <Input
                 id="title"
-                placeholder="Contoh: Sepatu Nike Air Max"
+                placeholder="Masukkan nama produk"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
@@ -90,12 +129,91 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
               <Label htmlFor="template" className="text-lg font-bold text-green-700 dark:text-green-300">
                 Template Pesan
               </Label>
+              <Select
+                value={messageTemplate}
+                onValueChange={setMessageTemplate}
+              >
+                <SelectTrigger className="w-full text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500">
+                  <SelectValue placeholder="Pilih template pesan" />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(MESSAGE_TEMPLATES).map(([key, value]) => (
+                    <SelectItem key={key} value={value}>
+                      {value}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <div className="flex gap-2 mt-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => formatText("bold")}
+                  className="hover:bg-green-100"
+                >
+                  <Bold className="h-4 w-4" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => formatText("italic")}
+                  className="hover:bg-green-100"
+                >
+                  <Italic className="h-4 w-4" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => insertEmoji("👋")}
+                  className="hover:bg-green-100"
+                >
+                  <Smile className="h-4 w-4" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => insertEmoji("🛍️")}
+                  className="hover:bg-green-100"
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => insertEmoji("👍")}
+                  className="hover:bg-green-100"
+                >
+                  <ThumbsUp className="h-4 w-4" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => insertEmoji("❤️")}
+                  className="hover:bg-green-100"
+                >
+                  <Heart className="h-4 w-4" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  onClick={() => insertEmoji("⭐")}
+                  className="hover:bg-green-100"
+                >
+                  <Star className="h-4 w-4" />
+                </Button>
+              </div>
               <Textarea
                 id="template"
-                placeholder="Gunakan {product} untuk nama produk"
                 value={messageTemplate}
                 onChange={(e) => setMessageTemplate(e.target.value)}
-                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
+                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[120px]"
               />
             </div>
             <Button
