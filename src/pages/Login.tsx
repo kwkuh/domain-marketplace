@@ -4,15 +4,25 @@ import { Auth } from "@supabase/auth-ui-react";
 import { ThemeSupa } from "@supabase/auth-ui-shared";
 import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { AuthError } from "@supabase/supabase-js";
 
 const Login = () => {
   const navigate = useNavigate();
   const [error, setError] = useState<string>("");
 
   // Check if user is already logged in
-  supabase.auth.onAuthStateChange((event, session) => {
+  supabase.auth.onAuthStateChange(async (event, session) => {
     if (event === "SIGNED_IN" && session) {
       navigate("/dashboard");
+    }
+  });
+
+  // Listen for auth errors
+  supabase.auth.onError((error: AuthError) => {
+    if (error.message.includes("Email not confirmed")) {
+      setError("Mohon konfirmasi email Anda terlebih dahulu sebelum masuk.");
+    } else {
+      setError(error.message);
     }
   });
 
