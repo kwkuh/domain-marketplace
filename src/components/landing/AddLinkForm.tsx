@@ -31,6 +31,15 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
     e.preventDefault();
     if (!title || !whatsappNumber) return;
 
+    if (title.length < 5) {
+      toast({
+        variant: "destructive",
+        title: "Link terlalu pendek",
+        description: "Link harus minimal 5 karakter",
+      });
+      return;
+    }
+
     setIsLoading(true);
     try {
       const success = await onSubmit({
@@ -45,6 +54,10 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
         setTitle("");
         setWhatsappNumber("");
         setMessageTemplate(MESSAGE_TEMPLATES.default);
+        toast({
+          title: "Berhasil!",
+          description: "Link berhasil dibuat",
+        });
       }
     } catch (error: any) {
       if (error.message?.includes("unique_title")) {
@@ -104,7 +117,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
             </div>
             <div className="space-y-2">
               <Label htmlFor="title" className="text-lg font-bold text-green-700 dark:text-green-300">
-                Link yang kamu inginkan (jangan pake spasi)
+                Link yang kamu inginkan (minimal 5 karakter)
               </Label>
               <Input
                 id="title"

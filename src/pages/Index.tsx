@@ -7,6 +7,7 @@ import { FeaturesSection } from "@/components/landing/FeaturesSection";
 import { FooterSection } from "@/components/landing/FooterSection";
 import { AddLinkForm } from "@/components/landing/AddLinkForm";
 import { LinksDisplay } from "@/components/landing/LinksDisplay";
+import { RecentLinks } from "@/components/landing/RecentLinks";
 
 const Index = () => {
   const [links, setLinks] = useState<any[]>([]);
@@ -25,19 +26,9 @@ const Index = () => {
       if (error) throw error;
 
       setLinks([...(data || []), ...links]);
-      toast({
-        title: "Berhasil!",
-        description: "Link berhasil ditambahkan",
-      });
-      
       return true;
     } catch (error) {
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Gagal menambahkan link. Silakan coba lagi.",
-      });
-      return false;
+      throw error;
     }
   };
 
@@ -47,6 +38,7 @@ const Index = () => {
       <div className="flex-grow bg-gradient-to-b from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20">
         <HeroSection />
         <AddLinkForm onSubmit={handleAddLink} />
+        <RecentLinks />
         <LinksDisplay links={links} />
         <FeaturesSection />
         <FooterSection />
