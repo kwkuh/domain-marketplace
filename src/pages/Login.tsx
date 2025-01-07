@@ -14,16 +14,8 @@ const Login = () => {
   supabase.auth.onAuthStateChange(async (event, session) => {
     if (event === "SIGNED_IN" && session) {
       navigate("/dashboard");
-    }
-    
-    // Check for auth errors during state changes
-    const { error: authError } = await supabase.auth.getSession();
-    if (authError) {
-      if (authError.message.includes("Email not confirmed")) {
-        setError("Mohon konfirmasi email Anda terlebih dahulu sebelum masuk.");
-      } else {
-        setError(authError.message);
-      }
+    } else if (event === "SIGNED_OUT") {
+      setError(""); // Clear any existing errors
     }
   });
 
@@ -51,8 +43,8 @@ const Login = () => {
               variables: {
                 default: {
                   colors: {
-                    brand: '#5B21B6',
-                    brandAccent: '#4C1D95',
+                    brand: '#22C55E', // Using green-500
+                    brandAccent: '#16A34A', // Using green-600
                   },
                 },
               },
@@ -78,7 +70,7 @@ const Login = () => {
             Belum punya akun?{" "}
             <button
               onClick={() => navigate("/register")}
-              className="text-primary hover:underline font-medium"
+              className="text-green-600 hover:underline font-medium"
             >
               Daftar
             </button>
