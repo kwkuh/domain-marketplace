@@ -20,7 +20,6 @@ interface AddLinkFormProps {
 }
 
 export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
-  const [url, setUrl] = useState("");
   const [title, setTitle] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [messageTemplate, setMessageTemplate] = useState(MESSAGE_TEMPLATES.default);
@@ -28,11 +27,11 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!url || !title || !whatsappNumber) return;
+    if (!title || !whatsappNumber) return;
 
     setIsLoading(true);
     const success = await onSubmit({
-      url,
+      url: "", // We still send an empty string to satisfy the database requirement
       platform: "whatsapp",
       title,
       whatsapp_number: whatsappNumber,
@@ -40,7 +39,6 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
     });
 
     if (success) {
-      setUrl("");
       setTitle("");
     }
     setIsLoading(false);
@@ -71,19 +69,6 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
             <LinkIcon className="w-8 h-8 text-green-500" />
           </div>
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="url" className="text-lg font-bold text-green-700 dark:text-green-300">
-                Link Produk
-              </Label>
-              <Input
-                id="url"
-                type="url"
-                placeholder="https://..."
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
-              />
-            </div>
             <div className="space-y-2">
               <Label htmlFor="whatsapp" className="text-lg font-bold text-green-700 dark:text-green-300">
                 Nomor WhatsApp
