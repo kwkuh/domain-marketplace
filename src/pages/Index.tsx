@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 const Index = () => {
@@ -150,7 +150,7 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8">
             <div>
-              <h3 className="text-xl font-bold mb-4">jual.in</h3>
+              <h3 className="text-xl font-bold mb-4">🛍️ jual.in</h3>
               <p className="text-gray-400">
                 Platform terbaik untuk menghubungkan semua toko online Anda dalam satu link.
               </p>
@@ -158,27 +158,27 @@ const Index = () => {
             <div>
               <h4 className="font-semibold mb-4">Layanan</h4>
               <ul className="space-y-2 text-gray-400">
-                <li>Link Shortener</li>
-                <li>Bio Link</li>
-                <li>Analytics</li>
-                <li>Custom Domain</li>
+                <li><Link to="/" className="hover:text-white transition-colors">Link Shortener</Link></li>
+                <li><Link to="/register" className="hover:text-white transition-colors">Bio Link</Link></li>
+                <li><Link to="/register" className="hover:text-white transition-colors">Analytics</Link></li>
+                <li><Link to="/register" className="hover:text-white transition-colors">Custom Domain</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Perusahaan</h4>
               <ul className="space-y-2 text-gray-400">
-                <li>Tentang Kami</li>
-                <li>Karir</li>
-                <li>Blog</li>
-                <li>Kontak</li>
+                <li><Link to="/about" className="hover:text-white transition-colors">Tentang Kami</Link></li>
+                <li><Link to="/careers" className="hover:text-white transition-colors">Karir</Link></li>
+                <li><Link to="/blog" className="hover:text-white transition-colors">Blog</Link></li>
+                <li><Link to="/contact" className="hover:text-white transition-colors">Kontak</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Legal</h4>
               <ul className="space-y-2 text-gray-400">
-                <li>Syarat & Ketentuan</li>
-                <li>Kebijakan Privasi</li>
-                <li>FAQ</li>
+                <li><Link to="/terms" className="hover:text-white transition-colors">Syarat & Ketentuan</Link></li>
+                <li><Link to="/privacy" className="hover:text-white transition-colors">Kebijakan Privasi</Link></li>
+                <li><Link to="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
               </ul>
             </div>
           </div>
