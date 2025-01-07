@@ -13,9 +13,8 @@ const Register = () => {
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" && session) {
       navigate("/dashboard");
-    } else if (event === "SIGNED_UP" && session) {
-      // Immediately redirect to dashboard after sign up
-      navigate("/dashboard");
+    } else if (event === "SIGNED_OUT") {
+      // Handle sign out if needed
     }
   });
 
