@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2 } from "lucide-react";
+import { Loader2, MessageCircle, Smartphone, Link as LinkIcon, BarChart } from "lucide-react";
 
 const Index = () => {
   const [url, setUrl] = useState("");
@@ -32,6 +32,8 @@ const Index = () => {
         platform: "shortener",
         title: "Shortened URL",
         user_id: session?.session?.user?.id || null,
+        whatsapp_number: "",
+        message_template: "Halo, saya tertarik dengan {product}",
       });
 
       if (error) throw error;
@@ -54,27 +56,62 @@ const Index = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="flex-grow pt-16 bg-gradient-to-b from-primary/5 to-secondary/5">
+      <div className="flex-grow pt-16 bg-gradient-to-b from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20">
         {/* Hero Section */}
         <section className="container mx-auto px-4 py-20 flex flex-col items-center text-center animate-fade-up">
-          <div className="text-6xl mb-6">🔗✨</div>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            Satu Link untuk Semua Toko Online Anda
+          <div className="text-6xl mb-6">💬🛍️</div>
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-green-600 to-green-400 bg-clip-text text-transparent">
+            WhatsApp Shop Builder untuk Bisnis Anda
           </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl">
-            Bagikan semua link marketplace Anda dalam satu halaman yang menarik. Hubungkan dengan pelanggan di Shopee, TikTok Shop, Tokopedia, dan banyak lagi.
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl">
+            Buat toko WhatsApp profesional dalam hitungan menit. Kelola semua produk Anda dengan satu nomor WhatsApp.
           </p>
-          <Button size="lg" asChild className="animate-pulse">
-            <Link to="/register">Buat Halaman Toko Anda 🚀</Link>
+          <Button size="lg" className="animate-pulse bg-green-600 hover:bg-green-700" asChild>
+            <Link to="/register">Mulai Gratis Sekarang 🚀</Link>
           </Button>
         </section>
 
-        {/* URL Shortener Section */}
-        <section className="bg-white/50 backdrop-blur-sm py-20">
+        {/* Features Section */}
+        <section className="bg-white/50 backdrop-blur-sm py-20 dark:bg-black/20">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-8">Persingkat Link Anda 🎯</h2>
-            <p className="text-center text-gray-600 mb-8">
-              Gratis! Persingkat link Anda sekarang juga. Daftar untuk mendapatkan custom URL.
+            <h2 className="text-3xl font-bold text-center mb-12">Fitur Unggulan ⭐</h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              {[
+                {
+                  icon: <MessageCircle className="w-12 h-12 text-green-600" />,
+                  title: "WhatsApp Integration",
+                  description: "Hubungkan semua produk Anda ke satu nomor WhatsApp dengan template pesan yang dapat disesuaikan",
+                },
+                {
+                  icon: <Smartphone className="w-12 h-12 text-green-600" />,
+                  title: "Mobile Friendly",
+                  description: "Tampilan responsif yang optimal di semua perangkat untuk pengalaman berbelanja yang lebih baik",
+                },
+                {
+                  icon: <BarChart className="w-12 h-12 text-green-600" />,
+                  title: "Analytics Real-time",
+                  description: "Pantau performa toko dan interaksi pelanggan dengan dashboard analitik yang lengkap",
+                },
+              ].map((feature, index) => (
+                <div
+                  key={index}
+                  className="p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border border-green-100 dark:border-green-900"
+                >
+                  <div className="mb-4">{feature.icon}</div>
+                  <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300">{feature.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* URL Shortener Section */}
+        <section className="bg-gradient-to-b from-white to-green-50 dark:from-gray-900 dark:to-green-900/20 py-20">
+          <div className="container mx-auto px-4">
+            <h2 className="text-3xl font-bold text-center mb-8">Persingkat Link Produk Anda 🎯</h2>
+            <p className="text-center text-gray-600 dark:text-gray-300 mb-8">
+              Gratis! Persingkat link produk Anda sekarang juga. Daftar untuk mendapatkan custom URL.
             </p>
             <form onSubmit={handleShortenUrl} className="max-w-2xl mx-auto flex gap-4">
               <Input
@@ -84,7 +121,7 @@ const Index = () => {
                 onChange={(e) => setUrl(e.target.value)}
                 className="flex-grow"
               />
-              <Button type="submit" disabled={isLoading}>
+              <Button type="submit" disabled={isLoading} className="bg-green-600 hover:bg-green-700">
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -98,48 +135,13 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Features Section */}
-        <section className="bg-white/50 backdrop-blur-sm py-20">
-          <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-12">Mengapa Memilih jual.in? ⭐</h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              {[
-                {
-                  emoji: "🔗",
-                  title: "Semua Toko dalam Satu Link",
-                  description: "Gabungkan semua link marketplace Anda dalam satu halaman yang mudah dibagikan",
-                },
-                {
-                  emoji: "💼",
-                  title: "Profil Profesional",
-                  description: "Buat halaman branded yang mewakili bisnis Anda dengan tampilan profesional",
-                },
-                {
-                  emoji: "📊",
-                  title: "Pantau Performa",
-                  description: "Dapatkan wawasan tentang bagaimana pelanggan berinteraksi dengan link Anda",
-                },
-              ].map((feature, index) => (
-                <div
-                  key={index}
-                  className="p-6 bg-white/80 backdrop-blur rounded-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1"
-                >
-                  <div className="text-4xl mb-4">{feature.emoji}</div>
-                  <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
-                  <p className="text-gray-600">{feature.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* CTA Section */}
         <section className="py-20 container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-6">Siap Untuk Memulai? 🎯</h2>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Bergabunglah dengan ribuan penjual yang telah meningkatkan penjualan mereka dengan jual.in
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
+            Bergabunglah dengan ribuan penjual yang telah meningkatkan penjualan mereka dengan WhatsApp Shop Builder
           </p>
-          <Button size="lg" asChild className="animate-pulse">
+          <Button size="lg" className="animate-pulse bg-green-600 hover:bg-green-700" asChild>
             <Link to="/register">Daftar Gratis Sekarang 🚀</Link>
           </Button>
         </section>
@@ -150,40 +152,40 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8">
             <div>
-              <h3 className="text-xl font-bold mb-4">🛍️ jual.in</h3>
+              <h3 className="text-xl font-bold mb-4">💬 WhatsApp Shop</h3>
               <p className="text-gray-400">
-                Platform terbaik untuk menghubungkan semua toko online Anda dalam satu link.
+                Platform terbaik untuk mengelola toko WhatsApp Anda dengan profesional.
               </p>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Layanan</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/" className="hover:text-white transition-colors">Link Shortener</Link></li>
-                <li><Link to="/register" className="hover:text-white transition-colors">Bio Link</Link></li>
-                <li><Link to="/register" className="hover:text-white transition-colors">Analytics</Link></li>
-                <li><Link to="/register" className="hover:text-white transition-colors">Custom Domain</Link></li>
+                <li><Link to="/" className="hover:text-green-400 transition-colors">Link Shortener</Link></li>
+                <li><Link to="/register" className="hover:text-green-400 transition-colors">WhatsApp Shop</Link></li>
+                <li><Link to="/register" className="hover:text-green-400 transition-colors">Analytics</Link></li>
+                <li><Link to="/register" className="hover:text-green-400 transition-colors">Custom Domain</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Perusahaan</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/about" className="hover:text-white transition-colors">Tentang Kami</Link></li>
-                <li><Link to="/careers" className="hover:text-white transition-colors">Karir</Link></li>
-                <li><Link to="/blog" className="hover:text-white transition-colors">Blog</Link></li>
-                <li><Link to="/contact" className="hover:text-white transition-colors">Kontak</Link></li>
+                <li><Link to="/about" className="hover:text-green-400 transition-colors">Tentang Kami</Link></li>
+                <li><Link to="/careers" className="hover:text-green-400 transition-colors">Karir</Link></li>
+                <li><Link to="/blog" className="hover:text-green-400 transition-colors">Blog</Link></li>
+                <li><Link to="/contact" className="hover:text-green-400 transition-colors">Kontak</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Legal</h4>
               <ul className="space-y-2 text-gray-400">
-                <li><Link to="/terms" className="hover:text-white transition-colors">Syarat & Ketentuan</Link></li>
-                <li><Link to="/privacy" className="hover:text-white transition-colors">Kebijakan Privasi</Link></li>
-                <li><Link to="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
+                <li><Link to="/terms" className="hover:text-green-400 transition-colors">Syarat & Ketentuan</Link></li>
+                <li><Link to="/privacy" className="hover:text-green-400 transition-colors">Kebijakan Privasi</Link></li>
+                <li><Link to="/faq" className="hover:text-green-400 transition-colors">FAQ</Link></li>
               </ul>
             </div>
           </div>
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; {new Date().getFullYear()} jual.in. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} WhatsApp Shop Builder. All rights reserved.</p>
           </div>
         </div>
       </footer>
