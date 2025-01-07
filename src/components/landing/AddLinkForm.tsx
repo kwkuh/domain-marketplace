@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Loader2 } from "lucide-react";
+import { Loader2, Sparkles, Link as LinkIcon } from "lucide-react";
 
 interface AddLinkFormProps {
   onSubmit: (linkData: any) => Promise<boolean>;
@@ -38,56 +38,81 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
   };
 
   return (
-    <section className="bg-white/50 backdrop-blur-sm py-20 dark:bg-black/20">
+    <section className="bg-gradient-to-b from-green-50/50 to-white/50 dark:from-green-900/20 dark:to-black/20 backdrop-blur-lg py-12 md:py-20">
       <div className="container mx-auto px-4 max-w-2xl">
-        <Card className="p-6">
-          <h2 className="text-2xl font-bold mb-6 text-center">Buat Link Produk 🔗</h2>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <Label htmlFor="title">Nama Produk</Label>
+        <Card className="p-6 md:p-8 shadow-xl border-2 border-green-100 dark:border-green-800 hover:border-green-200 dark:hover:border-green-700 transition-all">
+          <div className="flex items-center justify-center mb-6 space-x-2">
+            <Sparkles className="w-8 h-8 text-green-500" />
+            <h2 className="text-2xl md:text-3xl font-black bg-gradient-to-r from-green-600 to-green-400 bg-clip-text text-transparent">
+              Buat Link Produk
+            </h2>
+            <LinkIcon className="w-8 h-8 text-green-500" />
+          </div>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="title" className="text-lg font-bold text-green-700 dark:text-green-300">
+                Nama Produk
+              </Label>
               <Input
                 id="title"
                 placeholder="Contoh: Sepatu Nike Air Max"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
+                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
               />
             </div>
-            <div>
-              <Label htmlFor="url">Link Produk</Label>
+            <div className="space-y-2">
+              <Label htmlFor="url" className="text-lg font-bold text-green-700 dark:text-green-300">
+                Link Produk
+              </Label>
               <Input
                 id="url"
                 type="url"
                 placeholder="https://..."
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
+                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
               />
             </div>
-            <div>
-              <Label htmlFor="whatsapp">Nomor WhatsApp</Label>
+            <div className="space-y-2">
+              <Label htmlFor="whatsapp" className="text-lg font-bold text-green-700 dark:text-green-300">
+                Nomor WhatsApp
+              </Label>
               <Input
                 id="whatsapp"
                 placeholder="628123456789"
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
+                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
               />
             </div>
-            <div>
-              <Label htmlFor="template">Template Pesan</Label>
+            <div className="space-y-2">
+              <Label htmlFor="template" className="text-lg font-bold text-green-700 dark:text-green-300">
+                Template Pesan
+              </Label>
               <Textarea
                 id="template"
                 placeholder="Gunakan {product} untuk nama produk"
                 value={messageTemplate}
                 onChange={(e) => setMessageTemplate(e.target.value)}
+                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
               />
             </div>
-            <Button type="submit" disabled={isLoading} className="w-full bg-green-600 hover:bg-green-700">
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="w-full h-14 text-lg font-bold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
+            >
               {isLoading ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="mr-2 h-6 w-6 animate-spin" />
                   Memproses
                 </>
               ) : (
-                "Buat Link"
+                <>
+                  <Sparkles className="mr-2 h-6 w-6" />
+                  Buat Link
+                </>
               )}
             </Button>
           </form>
