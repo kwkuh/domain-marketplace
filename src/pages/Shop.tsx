@@ -1,9 +1,9 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { AlertCircle, Store, Sparkles } from "lucide-react";
+import { AlertCircle, Store, Sparkles, MessageCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { LinkCard } from "@/components/LinkCard";
+import { Button } from "@/components/ui/button";
 
 const Shop = () => {
   const { username } = useParams();
@@ -38,6 +38,13 @@ const Shop = () => {
     fetchShopData();
   }, [username]);
 
+  const handleWhatsAppClick = () => {
+    if (!data) return;
+    const message = data.message_template.replace("{product}", data.title);
+    const whatsappUrl = `https://wa.me/${data.whatsapp_number}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -65,8 +72,8 @@ const Shop = () => {
       <div className="container max-w-2xl mx-auto px-4 py-12">
         {/* Header Section */}
         <div className="text-center mb-12 space-y-6 animate-fade-down">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-green-400 to-green-600 text-white shadow-xl">
-            <Store className="w-10 h-10" />
+          <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-green-400 to-green-600 text-white shadow-xl">
+            <Store className="w-12 h-12" />
           </div>
           <div className="space-y-3">
             <h1 className="text-4xl font-black bg-gradient-to-r from-green-600 via-green-500 to-emerald-400 bg-clip-text text-transparent animate-text">
@@ -82,14 +89,34 @@ const Shop = () => {
           </div>
         </div>
 
-        {/* Link Card Section */}
-        <div className="space-y-4 animate-fade-up">
-          <LinkCard
-            title={data.title}
-            url={data.url}
-            whatsapp_number={data.whatsapp_number}
-            message_template={data.message_template}
-          />
+        {/* WhatsApp Button Section */}
+        <div className="space-y-6 animate-fade-up">
+          <div className="bg-white/50 dark:bg-white/5 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-green-100/50 dark:border-white/10">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                    <span className="text-2xl">✨</span>
+                  </div>
+                </div>
+                <div className="flex-grow">
+                  <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
+                    {data.title}
+                  </h2>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    https://jual.in/{data.title}
+                  </p>
+                </div>
+              </div>
+              <Button
+                onClick={handleWhatsAppClick}
+                className="w-full h-14 text-lg bg-gradient-to-r from-green-500 to-emerald-400 hover:from-green-600 hover:to-emerald-500 shadow-lg hover:shadow-xl transition-all duration-300 group"
+              >
+                <MessageCircle className="w-6 h-6 mr-2 transition-transform group-hover:scale-110" />
+                Hubungi via WhatsApp
+              </Button>
+            </div>
+          </div>
         </div>
 
         {/* Footer Section */}
