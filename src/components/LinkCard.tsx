@@ -19,16 +19,16 @@ export const LinkCard: FC<LinkCardProps> = ({
     // First construct the jual.in URL
     const jualinUrl = `https://jual.in/${encodeURIComponent(title)}`;
     
-    // Then handle the WhatsApp redirect
-    const formattedMessage = message_template.replace("{product}", title);
-    const encodedMessage = encodeURIComponent(formattedMessage);
-    const whatsappUrl = `https://wa.me/${whatsapp_number}?text=${encodedMessage}`;
+    // Redirect to jual.in URL first
+    window.location.href = jualinUrl;
     
-    // For demonstration, we'll log the jual.in URL
-    console.log("Jual.in URL:", jualinUrl);
-    
-    // Redirect to WhatsApp
-    window.open(whatsappUrl, "_blank");
+    // After a short delay, redirect to WhatsApp
+    setTimeout(() => {
+      const formattedMessage = message_template.replace("{product}", title);
+      const encodedMessage = encodeURIComponent(formattedMessage);
+      const whatsappUrl = `https://wa.me/${whatsapp_number}?text=${encodedMessage}`;
+      window.location.href = whatsappUrl;
+    }, 100);
   };
 
   return (
