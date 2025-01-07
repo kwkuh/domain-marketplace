@@ -16,9 +16,18 @@ export const LinkCard: FC<LinkCardProps> = ({
   message_template,
 }) => {
   const handleWhatsAppClick = () => {
+    // First construct the jual.in URL
+    const jualinUrl = `https://jual.in/${encodeURIComponent(title)}`;
+    
+    // Then handle the WhatsApp redirect
     const formattedMessage = message_template.replace("{product}", title);
     const encodedMessage = encodeURIComponent(formattedMessage);
     const whatsappUrl = `https://wa.me/${whatsapp_number}?text=${encodedMessage}`;
+    
+    // For demonstration, we'll log the jual.in URL
+    console.log("Jual.in URL:", jualinUrl);
+    
+    // Redirect to WhatsApp
     window.open(whatsappUrl, "_blank");
   };
 
@@ -27,7 +36,9 @@ export const LinkCard: FC<LinkCardProps> = ({
       <div className="flex items-center justify-between">
         <div className="flex-1">
           <h3 className="font-bold text-green-700">{title}</h3>
-          <p className="text-sm text-gray-500 truncate">{url}</p>
+          <p className="text-sm text-gray-500 truncate">
+            jual.in/{encodeURIComponent(title)}
+          </p>
         </div>
         <button
           onClick={handleWhatsAppClick}
