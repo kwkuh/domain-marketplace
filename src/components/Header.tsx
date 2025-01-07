@@ -1,5 +1,4 @@
 import { FC } from "react";
-import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 export const Header: FC = () => {
@@ -9,14 +8,6 @@ export const Header: FC = () => {
         <Link to="/" className="text-2xl font-bold text-primary flex items-center gap-2">
           🛍️ jual.in
         </Link>
-        <div className="space-x-4">
-          <Button variant="ghost" asChild>
-            <Link to="/login">Masuk</Link>
-          </Button>
-          <Button asChild>
-            <Link to="/register">Mulai Sekarang</Link>
-          </Button>
-        </div>
       </div>
     </header>
   );

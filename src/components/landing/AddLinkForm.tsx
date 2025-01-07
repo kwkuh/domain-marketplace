@@ -41,7 +41,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
     <section className="bg-white/50 backdrop-blur-sm py-20 dark:bg-black/20">
       <div className="container mx-auto px-4 max-w-2xl">
         <Card className="p-6">
-          <h2 className="text-2xl font-bold mb-6 text-center">Tambah Link Produk 🔗</h2>
+          <h2 className="text-2xl font-bold mb-6 text-center">Buat Link Produk 🔗</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <Label htmlFor="title">Nama Produk</Label>
@@ -87,7 +87,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                   Memproses
                 </>
               ) : (
-                "Tambah Link"
+                "Buat Link"
               )}
             </Button>
           </form>

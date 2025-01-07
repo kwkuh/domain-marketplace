@@ -1,13 +1,7 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, MessageCircle, Smartphone, Link as LinkIcon, BarChart } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { LinkCard } from "@/components/LinkCard";
+import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { FeaturesSection } from "@/components/landing/FeaturesSection";
 import { FooterSection } from "@/components/landing/FooterSection";
@@ -24,7 +18,7 @@ const Index = () => {
         .from("marketplace_links")
         .insert({
           ...linkData,
-          user_id: null, // Since we're not using auth anymore
+          user_id: null,
         })
         .select();
 
@@ -49,6 +43,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <Header />
       <div className="flex-grow bg-gradient-to-b from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20">
         <HeroSection />
         <AddLinkForm onSubmit={handleAddLink} />

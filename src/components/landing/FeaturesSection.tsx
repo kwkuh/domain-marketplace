@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { MessageCircle, Smartphone, BarChart } from "lucide-react";
+import { MessageCircle, Link as LinkIcon, Zap } from "lucide-react";
 
 export const FeaturesSection: FC = () => {
   return (
@@ -10,18 +10,18 @@ export const FeaturesSection: FC = () => {
           {[
             {
               icon: <MessageCircle className="w-12 h-12 text-green-600" />,
-              title: "WhatsApp Integration",
-              description: "Hubungkan semua produk Anda ke satu nomor WhatsApp dengan template pesan yang dapat disesuaikan",
+              title: "Template Pesan",
+              description: "Buat template pesan WhatsApp yang dapat disesuaikan untuk setiap produk Anda",
             },
             {
-              icon: <Smartphone className="w-12 h-12 text-green-600" />,
-              title: "Mobile Friendly",
-              description: "Tampilan responsif yang optimal di semua perangkat untuk pengalaman berbelanja yang lebih baik",
+              icon: <LinkIcon className="w-12 h-12 text-green-600" />,
+              title: "Link Produk",
+              description: "Dapatkan link produk yang dapat dibagikan ke pelanggan Anda dengan mudah",
             },
             {
-              icon: <BarChart className="w-12 h-12 text-green-600" />,
-              title: "Analytics Real-time",
-              description: "Pantau performa toko dan interaksi pelanggan dengan dashboard analitik yang lengkap",
+              icon: <Zap className="w-12 h-12 text-green-600" />,
+              title: "Tanpa Login",
+              description: "Langsung buat link produk tanpa perlu login atau registrasi. Gratis!",
             },
           ].map((feature, index) => (
             <div
