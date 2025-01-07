@@ -10,19 +10,20 @@ const Login = () => {
   const navigate = useNavigate();
   const [error, setError] = useState<string>("");
 
-  // Check if user is already logged in
+  // Check if user is already logged in and handle auth errors
   supabase.auth.onAuthStateChange(async (event, session) => {
     if (event === "SIGNED_IN" && session) {
       navigate("/dashboard");
     }
-  });
-
-  // Listen for auth errors
-  supabase.auth.onError((error: AuthError) => {
-    if (error.message.includes("Email not confirmed")) {
-      setError("Mohon konfirmasi email Anda terlebih dahulu sebelum masuk.");
-    } else {
-      setError(error.message);
+    
+    // Check for auth errors during state changes
+    const { error: authError } = await supabase.auth.getSession();
+    if (authError) {
+      if (authError.message.includes("Email not confirmed")) {
+        setError("Mohon konfirmasi email Anda terlebih dahulu sebelum masuk.");
+      } else {
+        setError(authError.message);
+      }
     }
   });
 
