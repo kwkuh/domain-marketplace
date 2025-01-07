@@ -14,16 +14,22 @@ const Shop = () => {
         platform: "Shopee",
         url: "https://shopee.com/sampleshop",
         title: "Visit our Shopee Store",
+        whatsapp_number: "628123456789",
+        message_template: "Halo, saya tertarik dengan {product}",
       },
       {
         platform: "TikTokShop",
         url: "https://tiktok.com/@sampleshop",
         title: "Shop on TikTok",
+        whatsapp_number: "628123456789",
+        message_template: "Halo, saya tertarik dengan {product}",
       },
       {
         platform: "Tokopedia",
         url: "https://tokopedia.com/sampleshop",
         title: "Find us on Tokopedia",
+        whatsapp_number: "628123456789",
+        message_template: "Halo, saya tertarik dengan {product}",
       },
     ],
   };

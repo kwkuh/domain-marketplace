@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { Card } from "@/components/ui/card";
-import { WhatsappIcon } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 interface LinkCardProps {
   title: string;
@@ -33,7 +33,7 @@ export const LinkCard: FC<LinkCardProps> = ({
           onClick={handleWhatsAppClick}
           className="ml-4 p-2 rounded-full bg-green-500 hover:bg-green-600 text-white transition-colors"
         >
-          <WhatsappIcon className="w-5 h-5" />
+          <MessageCircle className="w-5 h-5" />
         </button>
       </div>
     </Card>
