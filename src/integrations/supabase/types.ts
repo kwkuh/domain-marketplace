@@ -13,29 +13,35 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          message_template: string
           platform: string
           title: string
           updated_at: string
           url: string
           user_id: string
+          whatsapp_number: string
         }
         Insert: {
           created_at?: string
           id?: string
+          message_template?: string
           platform: string
           title: string
           updated_at?: string
           url: string
           user_id: string
+          whatsapp_number?: string
         }
         Update: {
           created_at?: string
           id?: string
+          message_template?: string
           platform?: string
           title?: string
           updated_at?: string
           url?: string
           user_id?: string
+          whatsapp_number?: string
         }
         Relationships: [
           {

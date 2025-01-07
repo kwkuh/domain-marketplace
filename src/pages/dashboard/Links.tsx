@@ -12,6 +12,8 @@ interface LinkFormData {
   platform: string;
   url: string;
   title: string;
+  whatsapp_number: string;
+  message_template: string;
 }
 
 const Links: FC = () => {
@@ -20,6 +22,8 @@ const Links: FC = () => {
     platform: "",
     url: "",
     title: "",
+    whatsapp_number: "",
+    message_template: "",
   });
 
   const { data: links, isLoading } = useQuery({
@@ -54,7 +58,7 @@ const Links: FC = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["marketplace_links"] });
-      setFormData({ platform: "", url: "", title: "" });
+      setFormData({ platform: "", url: "", title: "", whatsapp_number: "", message_template: "" });
       toast.success("Link berhasil ditambahkan!");
     },
     onError: (error) => {
@@ -88,39 +92,36 @@ const Links: FC = () => {
   return (
     <DashboardLayout>
       <div className="max-w-4xl mx-auto space-y-6">
-        <div className="bg-white p-6 rounded-lg shadow-sm">
-          <h2 className="text-2xl font-bold mb-4">Tambah Link Baru</h2>
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-green-100">
+          <h2 className="text-2xl font-bold mb-4 text-green-700">Tambah Produk Baru</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium mb-1">Platform</label>
-                <select
-                  className="w-full rounded-md border border-input p-2"
-                  value={formData.platform}
+                <label className="block text-sm font-medium mb-1 text-green-700">Nomor WhatsApp</label>
+                <Input
+                  value={formData.whatsapp_number}
                   onChange={(e) =>
-                    setFormData({ ...formData, platform: e.target.value })
+                    setFormData({ ...formData, whatsapp_number: e.target.value })
                   }
+                  placeholder="628123456789"
                   required
-                >
-                  <option value="">Pilih Platform</option>
-                  <option value="shopee">Shopee</option>
-                  <option value="tokopedia">Tokopedia</option>
-                  <option value="tiktokshop">TikTok Shop</option>
-                </select>
+                  className="border-green-200 focus:ring-green-500"
+                />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">Judul</label>
+                <label className="block text-sm font-medium mb-1 text-green-700">Judul Produk</label>
                 <Input
                   value={formData.title}
                   onChange={(e) =>
                     setFormData({ ...formData, title: e.target.value })
                   }
-                  placeholder="Contoh: Toko Saya di Shopee"
+                  placeholder="Contoh: Domain Premium"
                   required
+                  className="border-green-200 focus:ring-green-500"
                 />
               </div>
-              <div>
-                <label className="block text-sm font-medium mb-1">URL</label>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium mb-1 text-green-700">URL Produk</label>
                 <Input
                   value={formData.url}
                   onChange={(e) =>
@@ -128,23 +129,39 @@ const Links: FC = () => {
                   }
                   placeholder="https://"
                   required
+                  className="border-green-200 focus:ring-green-500"
                 />
               </div>
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium mb-1 text-green-700">Template Pesan</label>
+                <textarea
+                  value={formData.message_template}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message_template: e.target.value })
+                  }
+                  placeholder="Halo, saya tertarik dengan {product}"
+                  required
+                  className="w-full rounded-md border border-green-200 focus:ring-green-500 p-2 min-h-[100px]"
+                />
+                <p className="text-sm text-green-600 mt-1">
+                  Gunakan {'{product}'} untuk menyisipkan nama produk secara otomatis
+                </p>
+              </div>
             </div>
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full bg-green-600 hover:bg-green-700">
               <Plus className="w-4 h-4 mr-2" />
-              Tambah Link
+              Tambah Produk
             </Button>
           </form>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow-sm">
-          <h2 className="text-2xl font-bold mb-4">Link Saya</h2>
+        <div className="bg-white p-6 rounded-lg shadow-sm border border-green-100">
+          <h2 className="text-2xl font-bold mb-4 text-green-700">Produk Saya</h2>
           {isLoading ? (
             <p>Loading...</p>
           ) : links?.length === 0 ? (
             <p className="text-gray-500 text-center py-8">
-              Belum ada link yang ditambahkan
+              Belum ada produk yang ditambahkan
             </p>
           ) : (
             <div className="space-y-4">
