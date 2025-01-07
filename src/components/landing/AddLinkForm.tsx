@@ -14,6 +14,7 @@ import {
 import { Loader2, Sparkles, Link as LinkIcon } from "lucide-react";
 import { MessageTemplateButtons } from "./form/MessageTemplateButtons";
 import { MESSAGE_TEMPLATES } from "./form/MessageTemplates";
+import { useToast } from "@/hooks/use-toast";
 
 interface AddLinkFormProps {
   onSubmit: (linkData: any) => Promise<boolean>;
@@ -24,24 +25,44 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [messageTemplate, setMessageTemplate] = useState(MESSAGE_TEMPLATES.default);
   const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title || !whatsappNumber) return;
 
     setIsLoading(true);
-    const success = await onSubmit({
-      url: "", // We still send an empty string to satisfy the database requirement
-      platform: "whatsapp",
-      title,
-      whatsapp_number: whatsappNumber,
-      message_template: messageTemplate,
-    });
+    try {
+      const success = await onSubmit({
+        url: "", // We still send an empty string to satisfy the database requirement
+        platform: "whatsapp",
+        title,
+        whatsapp_number: whatsappNumber,
+        message_template: messageTemplate,
+      });
 
-    if (success) {
-      setTitle("");
+      if (success) {
+        setTitle("");
+        setWhatsappNumber("");
+        setMessageTemplate(MESSAGE_TEMPLATES.default);
+      }
+    } catch (error: any) {
+      if (error.message?.includes("unique_title")) {
+        toast({
+          variant: "destructive",
+          title: "Link sudah digunakan",
+          description: "Silakan gunakan nama link yang lain",
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "Terjadi kesalahan. Silakan coba lagi.",
+        });
+      }
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   const insertEmoji = (emoji: string) => {
