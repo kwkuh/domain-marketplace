@@ -18,7 +18,7 @@ export type Database = {
           title: string
           updated_at: string
           url: string
-          user_id: string
+          user_id: string | null
           whatsapp_number: string
         }
         Insert: {
@@ -29,7 +29,7 @@ export type Database = {
           title: string
           updated_at?: string
           url: string
-          user_id: string
+          user_id?: string | null
           whatsapp_number?: string
         }
         Update: {
@@ -40,7 +40,7 @@ export type Database = {
           title?: string
           updated_at?: string
           url?: string
-          user_id?: string
+          user_id?: string | null
           whatsapp_number?: string
         }
         Relationships: [
