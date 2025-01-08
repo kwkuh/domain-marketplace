@@ -8,12 +8,14 @@ import { FooterSection } from "@/components/landing/FooterSection";
 import { AddLinkForm } from "@/components/landing/AddLinkForm";
 import { LinksDisplay } from "@/components/landing/LinksDisplay";
 import { RecentLinks } from "@/components/landing/RecentLinks";
-import { Auth } from "@supabase/auth-ui-react";
-import { ThemeSupa } from "@supabase/auth-ui-shared";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
+import { UserPlus } from "lucide-react";
 
 const Index = () => {
   const [links, setLinks] = useState<any[]>([]);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const handleAddLink = async (linkData: any) => {
     try {
@@ -39,43 +41,13 @@ const Index = () => {
       <Header />
       <div className="flex-grow bg-gradient-to-b from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20">
         <div className="container max-w-md mx-auto p-4 mt-8">
-          <div className="bg-white/80 backdrop-blur-md rounded-lg border p-6 shadow-sm mb-8">
-            <div className="mb-6 text-center">
-              <h2 className="text-2xl font-bold text-primary mb-2">Daftar Akun</h2>
-              <p className="text-muted-foreground">
-                Buat akun untuk mendapatkan custom link
-              </p>
-            </div>
-            <Auth
-              supabaseClient={supabase}
-              appearance={{
-                theme: ThemeSupa,
-                variables: {
-                  default: {
-                    colors: {
-                      brand: '#5B21B6',
-                      brandAccent: '#4C1D95',
-                    },
-                  },
-                },
-              }}
-              localization={{
-                variables: {
-                  sign_up: {
-                    email_label: "Alamat Email",
-                    password_label: "Kata Sandi",
-                    button_label: "Daftar",
-                    loading_button_label: "Mendaftar...",
-                    social_provider_text: "Daftar dengan {{provider}}",
-                    link_text: "Belum punya akun? Daftar",
-                  },
-                },
-              }}
-              view="sign_up"
-              theme="light"
-              providers={[]}
-            />
-          </div>
+          <Button
+            onClick={() => navigate("/register")}
+            className="w-full bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] hover:from-[#7C3AED] hover:to-[#C026D3] text-white px-8 py-6 rounded-xl text-lg font-bold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
+          >
+            <UserPlus className="w-6 h-6" />
+            Daftar untuk Custom Link
+          </Button>
         </div>
         <HeroSection />
         <AddLinkForm onSubmit={handleAddLink} />
