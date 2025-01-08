@@ -22,7 +22,7 @@ export const LinksDisplay: FC<LinksDisplayProps> = ({ links }) => {
         {links.map((link, index) => (
           <div
             key={index}
-            className="animate-fade-up"
+            className="animate-fade-up animate-once"
             style={{ animationDelay: `${index * 0.1}s` }}
           >
             <LinkCard

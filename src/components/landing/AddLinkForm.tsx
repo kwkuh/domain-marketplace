@@ -26,6 +26,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [messageTemplate, setMessageTemplate] = useState(MESSAGE_TEMPLATES.default);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -53,21 +54,23 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
       });
 
       if (success) {
+        setIsSuccess(true);
+        setTimeout(() => setIsSuccess(false), 1000);
         setTitle("");
         setDescription("");
         setWhatsappNumber("");
         setMessageTemplate(MESSAGE_TEMPLATES.default);
         toast({
-          title: "Berhasil!",
-          description: "Link berhasil dibuat",
+          title: "✨ Berhasil!",
+          description: "Link produk berhasil dibuat",
         });
       }
     } catch (error: any) {
       if (error.message?.includes("unique_title")) {
         toast({
           variant: "destructive",
-          title: "Link sudah digunakan",
-          description: "Silakan gunakan nama link yang lain",
+          title: "Nama produk sudah digunakan",
+          description: "Silakan gunakan nama produk yang lain",
         });
       } else {
         toast({
@@ -97,13 +100,13 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
   return (
     <section className="bg-gradient-to-b from-green-50/50 to-white/50 dark:from-green-900/20 dark:to-black/20 backdrop-blur-lg py-12 md:py-20">
       <div className="container mx-auto px-4 max-w-2xl">
-        <Card className="p-6 md:p-8 shadow-xl border-2 border-green-100 dark:border-green-800 hover:border-green-200 dark:hover:border-green-700 transition-all">
+        <Card className={`p-6 md:p-8 shadow-xl border-2 border-green-100 dark:border-green-800 hover:border-green-200 dark:hover:border-green-700 transition-all ${isSuccess ? 'animate-wiggle' : ''}`}>
           <div className="flex items-center justify-center mb-6 space-x-2">
-            <Sparkles className="w-8 h-8 text-green-500" />
+            <Sparkles className={`w-8 h-8 text-green-500 ${isSuccess ? 'animate-spin' : ''}`} />
             <h2 className="text-2xl md:text-3xl font-black bg-gradient-to-r from-green-600 to-green-400 bg-clip-text text-transparent">
               Buat Link Produk
             </h2>
-            <LinkIcon className="w-8 h-8 text-green-500" />
+            <LinkIcon className={`w-8 h-8 text-green-500 ${isSuccess ? 'animate-bounce' : ''}`} />
           </div>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
@@ -175,7 +178,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full h-14 text-lg font-bold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
+              className={`w-full h-14 text-lg font-bold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 transform hover:scale-105 transition-all duration-200 shadow-lg ${isSuccess ? 'animate-pulse' : ''}`}
             >
               {isLoading ? (
                 <>
