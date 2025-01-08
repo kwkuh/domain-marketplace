@@ -44,7 +44,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
     setIsLoading(true);
     try {
       const success = await onSubmit({
-        url: "", // We still send an empty string to satisfy the database requirement
+        url: "",
         platform: "whatsapp",
         title,
         description,
@@ -142,15 +142,15 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[100px]"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="template" className="text-lg font-bold text-green-700 dark:text-green-300">
+            <div className="space-y-2 bg-[#DCF8C6] dark:bg-[#025C4C] rounded-lg p-4">
+              <Label htmlFor="template" className="text-lg font-bold text-[#075E54] dark:text-[#E9EDF0]">
                 Template Pesan
               </Label>
               <Select
                 value={messageTemplate}
                 onValueChange={setMessageTemplate}
               >
-                <SelectTrigger className="w-full text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500">
+                <SelectTrigger className="w-full text-lg bg-white dark:bg-[#1F2C34] border-2 border-[#25D366] dark:border-[#00A884] focus:border-[#128C7E]">
                   <SelectValue placeholder="Pilih template pesan" />
                 </SelectTrigger>
                 <SelectContent>
@@ -169,7 +169,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 id="template"
                 value={messageTemplate}
                 onChange={(e) => setMessageTemplate(e.target.value)}
-                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[120px]"
+                className="text-lg bg-white dark:bg-[#1F2C34] border-2 border-[#25D366] dark:border-[#00A884] focus:border-[#128C7E] min-h-[120px]"
               />
             </div>
             <Button
