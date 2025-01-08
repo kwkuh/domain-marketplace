@@ -29,6 +29,7 @@ export const LinkCard: FC<LinkCardProps> = ({
   };
 
   const displayLink = displayUrl || `jual.in/${title}`;
+  const actualUrl = `https://jual.in/${title}`;
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3 space-y-2">
@@ -41,7 +42,7 @@ export const LinkCard: FC<LinkCardProps> = ({
             </p>
           )}
           <a
-            href={url}
+            href={actualUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300"
@@ -50,7 +51,7 @@ export const LinkCard: FC<LinkCardProps> = ({
           </a>
         </div>
         <div className="flex gap-2">
-          <CopyLinkButton link={url} />
+          <CopyLinkButton link={actualUrl} />
           <Button
             variant="outline"
             size="sm"
