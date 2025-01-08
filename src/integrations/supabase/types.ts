@@ -16,6 +16,7 @@ export type Database = {
           id: string
           message_template: string
           platform: string
+          short_code: string | null
           title: string
           updated_at: string
           url: string
@@ -28,6 +29,7 @@ export type Database = {
           id?: string
           message_template?: string
           platform: string
+          short_code?: string | null
           title: string
           updated_at?: string
           url: string
@@ -40,6 +42,7 @@ export type Database = {
           id?: string
           message_template?: string
           platform?: string
+          short_code?: string | null
           title?: string
           updated_at?: string
           url?: string
@@ -120,7 +123,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      generate_short_code: {
+        Args: {
+          length?: number
+        }
+        Returns: string
+      }
     }
     Enums: {
       user_role: "admin" | "user"

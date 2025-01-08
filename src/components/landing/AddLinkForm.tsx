@@ -1,4 +1,4 @@
-import { FC, useState } from "react";
+import { FC, useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -15,6 +15,7 @@ import { Loader2, Sparkles, Link as LinkIcon } from "lucide-react";
 import { MessageTemplateButtons } from "./form/MessageTemplateButtons";
 import { MESSAGE_TEMPLATES } from "./form/MessageTemplates";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 interface AddLinkFormProps {
   onSubmit: (linkData: any) => Promise<boolean>;
@@ -26,7 +27,20 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [messageTemplate, setMessageTemplate] = useState(MESSAGE_TEMPLATES.default);
   const [isLoading, setIsLoading] = useState(false);
+  const [session, setSession] = useState(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,6 +64,8 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
         description,
         whatsapp_number: whatsappNumber,
         message_template: messageTemplate,
+        user_id: session?.user?.id || null,
+        short_code: session?.user?.id ? title : null, // Only use title as short_code for logged-in users
       });
 
       if (success) {
@@ -105,6 +121,19 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
             </h2>
             <LinkIcon className="w-8 h-8 text-green-500" />
           </div>
+          
+          {!session && (
+            <div className="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+              <p className="text-sm text-yellow-700 dark:text-yellow-300">
+                Anda belum login. Link yang dibuat akan menggunakan kode acak.{" "}
+                <a href="/register" className="underline font-semibold hover:text-yellow-600">
+                  Daftar sekarang
+                </a>{" "}
+                untuk membuat custom link!
+              </p>
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="whatsapp" className="text-lg font-bold text-green-700 dark:text-green-300">
