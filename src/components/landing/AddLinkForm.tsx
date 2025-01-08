@@ -1,93 +1,31 @@
-import { FC, useState } from "react";
+import { FC } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Loader2, Sparkles, Link as LinkIcon } from "lucide-react";
-import { MessageTemplateButtons } from "./form/MessageTemplateButtons";
-import { MESSAGE_TEMPLATES } from "./form/MessageTemplates";
-import { useToast } from "@/hooks/use-toast";
+import { TemplateMessageSection } from "./form/TemplateMessageSection";
+import { useAddLinkForm } from "@/hooks/useAddLinkForm";
 
 interface AddLinkFormProps {
   onSubmit: (linkData: any) => Promise<boolean>;
 }
 
 export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [whatsappNumber, setWhatsappNumber] = useState("");
-  const [messageTemplate, setMessageTemplate] = useState(MESSAGE_TEMPLATES.default);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const { toast } = useToast();
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title || !whatsappNumber) return;
-
-    if (title.length < 5) {
-      toast({
-        variant: "destructive",
-        title: "Link terlalu pendek",
-        description: "Link harus minimal 5 karakter",
-      });
-      return;
-    }
-
-    setIsLoading(true);
-    try {
-      const success = await onSubmit({
-        url: "",
-        platform: "whatsapp",
-        title,
-        description,
-        whatsapp_number: whatsappNumber,
-        message_template: messageTemplate,
-      });
-
-      if (success) {
-        setIsSuccess(true);
-        setTimeout(() => setIsSuccess(false), 1000);
-        setTitle("");
-        setDescription("");
-        setWhatsappNumber("");
-        setMessageTemplate(MESSAGE_TEMPLATES.default);
-        toast({
-          title: "✨ Berhasil!",
-          description: "Link produk berhasil dibuat",
-        });
-      }
-    } catch (error: any) {
-      const errorBody = error.body ? JSON.parse(error.body) : {};
-      if (errorBody.code === "23505" || error.message?.includes("unique_title")) {
-        toast({
-          variant: "destructive",
-          title: "Nama produk sudah digunakan",
-          description: "Silakan gunakan nama produk yang lain",
-        });
-      } else {
-        toast({
-          variant: "destructive",
-          title: "Error",
-          description: "Terjadi kesalahan. Silakan coba lagi.",
-        });
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const insertEmoji = (emoji: string) => {
-    setMessageTemplate((prev) => prev + emoji);
-  };
+  const {
+    title,
+    setTitle,
+    description,
+    setDescription,
+    whatsappNumber,
+    setWhatsappNumber,
+    messageTemplate,
+    setMessageTemplate,
+    isLoading,
+    isSuccess,
+    handleSubmit,
+  } = useAddLinkForm(onSubmit);
 
   const formatText = (format: "bold" | "italic") => {
     const formats = {
@@ -96,6 +34,10 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
     };
     const marker = formats[format];
     setMessageTemplate((prev) => `${prev}${marker}text${marker}`);
+  };
+
+  const insertEmoji = (emoji: string) => {
+    setMessageTemplate((prev) => prev + emoji);
   };
 
   return (
@@ -146,36 +88,12 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[100px]"
               />
             </div>
-            <div className="space-y-2 bg-[#DCF8C6] dark:bg-[#025C4C] rounded-lg p-4">
-              <Label htmlFor="template" className="text-lg font-bold text-[#075E54] dark:text-[#E9EDF0]">
-                Template Pesan
-              </Label>
-              <Select
-                value={messageTemplate}
-                onValueChange={setMessageTemplate}
-              >
-                <SelectTrigger className="w-full text-lg bg-white dark:bg-[#1F2C34] border-2 border-[#25D366] dark:border-[#00A884] focus:border-[#128C7E]">
-                  <SelectValue placeholder="Pilih template pesan" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Object.entries(MESSAGE_TEMPLATES).map(([key, value]) => (
-                    <SelectItem key={key} value={value}>
-                      {value}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <MessageTemplateButtons
-                onFormatText={formatText}
-                onInsertEmoji={insertEmoji}
-              />
-              <Textarea
-                id="template"
-                value={messageTemplate}
-                onChange={(e) => setMessageTemplate(e.target.value)}
-                className="text-lg bg-white dark:bg-[#1F2C34] border-2 border-[#25D366] dark:border-[#00A884] focus:border-[#128C7E] min-h-[120px]"
-              />
-            </div>
+            <TemplateMessageSection
+              messageTemplate={messageTemplate}
+              onMessageTemplateChange={setMessageTemplate}
+              onFormatText={formatText}
+              onInsertEmoji={insertEmoji}
+            />
             <Button
               type="submit"
               disabled={isLoading}

@@ -1,0 +1,83 @@
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { MESSAGE_TEMPLATES } from "@/components/landing/form/MessageTemplates";
+
+export const useAddLinkForm = (onSubmit: (linkData: any) => Promise<boolean>) => {
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [messageTemplate, setMessageTemplate] = useState(MESSAGE_TEMPLATES.default);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!title || !whatsappNumber) return;
+
+    if (title.length < 5) {
+      toast({
+        variant: "destructive",
+        title: "Link terlalu pendek",
+        description: "Link harus minimal 5 karakter",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const success = await onSubmit({
+        url: "",
+        platform: "whatsapp",
+        title,
+        description,
+        whatsapp_number: whatsappNumber,
+        message_template: messageTemplate,
+      });
+
+      if (success) {
+        setIsSuccess(true);
+        setTimeout(() => setIsSuccess(false), 1000);
+        setTitle("");
+        setDescription("");
+        setWhatsappNumber("");
+        setMessageTemplate(MESSAGE_TEMPLATES.default);
+        toast({
+          title: "✨ Berhasil!",
+          description: "Link produk berhasil dibuat",
+        });
+      }
+    } catch (error: any) {
+      const errorBody = error.body ? JSON.parse(error.body) : {};
+      if (errorBody.code === "23505" || error.message?.includes("unique_title")) {
+        toast({
+          variant: "destructive",
+          title: "Nama produk sudah digunakan",
+          description: "Silakan gunakan nama produk yang lain",
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "Terjadi kesalahan. Silakan coba lagi.",
+        });
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return {
+    title,
+    setTitle,
+    description,
+    setDescription,
+    whatsappNumber,
+    setWhatsappNumber,
+    messageTemplate,
+    setMessageTemplate,
+    isLoading,
+    isSuccess,
+    handleSubmit,
+  };
+};
