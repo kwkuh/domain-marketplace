@@ -5,6 +5,7 @@ import { ThemeSupa } from "@supabase/auth-ui-shared";
 import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { LogIn } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -13,7 +14,14 @@ const AdminLogin = () => {
   useEffect(() => {
     const checkAdminStatus = async () => {
       try {
-        const { data: { session } } = await supabase.auth.getSession();
+        const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+        
+        if (sessionError) {
+          console.error('Session error:', sessionError);
+          setError("Terjadi kesalahan saat memeriksa sesi.");
+          return;
+        }
+
         if (session) {
           const { data: userRoles, error: rolesError } = await supabase
             .from('user_roles')
@@ -31,7 +39,6 @@ const AdminLogin = () => {
             navigate('/admin/dashboard');
           } else {
             setError("Anda tidak memiliki akses admin.");
-            // Sign out if not admin
             await supabase.auth.signOut();
           }
         }
@@ -41,8 +48,33 @@ const AdminLogin = () => {
       }
     };
 
+    // Set up auth state change listener
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === 'SIGNED_IN') {
+        checkAdminStatus();
+      }
+      if (event === 'SIGNED_OUT') {
+        setError("");
+      }
+    });
+
+    // Initial check
     checkAdminStatus();
+
+    // Cleanup subscription
+    return () => {
+      subscription.unsubscribe();
+    };
   }, [navigate]);
+
+  const handleError = (error: any) => {
+    console.error('Auth error:', error);
+    if (error.message.includes('Invalid login credentials')) {
+      setError("Email atau password salah. Silakan coba lagi.");
+    } else {
+      setError("Terjadi kesalahan saat login. Silakan coba lagi.");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 pt-16">
