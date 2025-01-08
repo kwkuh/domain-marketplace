@@ -41,19 +41,19 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
   };
 
   return (
-    <section className="bg-gradient-to-b from-green-50/50 to-white/50 dark:from-green-900/20 dark:to-black/20 backdrop-blur-lg py-12 md:py-20">
+    <section className="bg-gradient-to-b from-[#8B5CF6]/5 to-transparent backdrop-blur-lg py-12 md:py-20">
       <div className="container mx-auto px-4 max-w-2xl">
-        <Card className={`p-6 md:p-8 shadow-xl border-2 border-green-100 dark:border-green-800 hover:border-green-200 dark:hover:border-green-700 transition-all ${isSuccess ? 'animate-wiggle' : ''}`}>
+        <Card className={`p-6 md:p-8 shadow-[8px_8px_0px_0px_rgba(139,92,246,0.3)] border-4 border-[#8B5CF6] hover:border-[#D946EF] transition-all ${isSuccess ? 'animate-wiggle' : ''}`}>
           <div className="flex items-center justify-center mb-6 space-x-2">
-            <Sparkles className={`w-8 h-8 text-green-500 ${isSuccess ? 'animate-spin' : ''}`} />
-            <h2 className="text-2xl md:text-3xl font-black bg-gradient-to-r from-green-600 to-green-400 bg-clip-text text-transparent">
+            <Sparkles className={`w-8 h-8 text-[#8B5CF6] ${isSuccess ? 'animate-spin' : ''}`} />
+            <h2 className="text-2xl md:text-3xl font-black bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] bg-clip-text text-transparent">
               Buat Link Produk
             </h2>
-            <LinkIcon className={`w-8 h-8 text-green-500 ${isSuccess ? 'animate-bounce' : ''}`} />
+            <LinkIcon className={`w-8 h-8 text-[#8B5CF6] ${isSuccess ? 'animate-bounce' : ''}`} />
           </div>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="whatsapp" className="text-lg font-bold text-green-700 dark:text-green-300">
+              <Label htmlFor="whatsapp" className="text-lg font-black text-[#8B5CF6]">
                 Nomor WhatsApp
               </Label>
               <Input
@@ -61,11 +61,11 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 placeholder="628123456789"
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
-                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
+                className="text-lg border-4 border-black focus:border-[#8B5CF6] shadow-[4px_4px_0px_0px_rgba(0,0,0)] focus:shadow-[4px_4px_0px_0px_rgba(139,92,246,0.3)]"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="title" className="text-lg font-bold text-green-700 dark:text-green-300">
+              <Label htmlFor="title" className="text-lg font-black text-[#8B5CF6]">
                 Nama Produk (minimal 5 karakter)
               </Label>
               <Input
@@ -73,11 +73,11 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 placeholder="nama-produk-kamu"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
+                className="text-lg border-4 border-black focus:border-[#8B5CF6] shadow-[4px_4px_0px_0px_rgba(0,0,0)] focus:shadow-[4px_4px_0px_0px_rgba(139,92,246,0.3)]"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="description" className="text-lg font-bold text-green-700 dark:text-green-300">
+              <Label htmlFor="description" className="text-lg font-black text-[#8B5CF6]">
                 Deskripsi Produk
               </Label>
               <Textarea
@@ -85,7 +85,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 placeholder="Deskripsi lengkap produk Anda"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[100px]"
+                className="text-lg border-4 border-black focus:border-[#8B5CF6] shadow-[4px_4px_0px_0px_rgba(0,0,0)] focus:shadow-[4px_4px_0px_0px_rgba(139,92,246,0.3)] min-h-[100px]"
               />
             </div>
             <TemplateMessageSection
@@ -97,7 +97,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
             <Button
               type="submit"
               disabled={isLoading}
-              className={`w-full h-14 text-lg font-bold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 transform hover:scale-105 transition-all duration-200 shadow-lg ${isSuccess ? 'animate-pulse' : ''}`}
+              className={`w-full h-14 text-lg font-black bg-[#8B5CF6] hover:bg-[#D946EF] transform hover:scale-105 transition-all duration-200 shadow-[8px_8px_0px_0px_rgba(0,0,0)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0)] border-4 border-black ${isSuccess ? 'animate-pulse' : ''}`}
             >
               {isLoading ? (
                 <>

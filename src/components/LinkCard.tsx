@@ -32,12 +32,12 @@ export const LinkCard: FC<LinkCardProps> = ({
   const actualUrl = `https://jual.in/${title}`;
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3 space-y-2">
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-[8px_8px_0px_0px_rgba(139,92,246,0.3)] border-4 border-[#8B5CF6] p-4 space-y-2 hover:shadow-[4px_4px_0px_0px_rgba(139,92,246,0.3)] transition-all transform hover:translate-x-1 hover:translate-y-1">
       <div className="flex justify-between items-start gap-2">
         <div>
-          <h3 className="font-semibold text-base">{title}</h3>
+          <h3 className="font-black text-lg text-[#8B5CF6]">{title}</h3>
           {description && description.trim() !== "" && (
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            <p className="text-sm font-bold text-gray-600 dark:text-gray-400 mt-1 border-l-4 border-[#8B5CF6] pl-2">
               {description}
             </p>
           )}
@@ -45,7 +45,7 @@ export const LinkCard: FC<LinkCardProps> = ({
             href={actualUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300"
+            className="text-sm font-bold text-[#D946EF] hover:text-[#8B5CF6] transition-colors"
           >
             {displayLink}
           </a>
@@ -55,7 +55,7 @@ export const LinkCard: FC<LinkCardProps> = ({
           <Button
             variant="outline"
             size="sm"
-            className="text-green-600 border-green-600 hover:bg-green-50 dark:text-green-400 dark:border-green-400 dark:hover:bg-green-950"
+            className="text-[#8B5CF6] border-4 border-[#8B5CF6] hover:bg-[#8B5CF6] hover:text-white shadow-[4px_4px_0px_0px_rgba(139,92,246,0.3)] hover:shadow-none transition-all"
             onClick={handleWhatsAppClick}
           >
             <MessageCircle className="w-4 h-4" />
