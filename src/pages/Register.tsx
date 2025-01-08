@@ -12,7 +12,7 @@ const Register = () => {
   // Check if user is already logged in and redirect to dashboard
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" && session) {
-      navigate("/");
+      navigate("/dashboard");
     } else if (event === "SIGNED_OUT") {
       // Handle sign out if needed
     }

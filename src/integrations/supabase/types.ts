@@ -16,7 +16,6 @@ export type Database = {
           id: string
           message_template: string
           platform: string
-          short_code: string | null
           title: string
           updated_at: string
           url: string
@@ -29,7 +28,6 @@ export type Database = {
           id?: string
           message_template?: string
           platform: string
-          short_code?: string | null
           title: string
           updated_at?: string
           url: string
@@ -42,7 +40,6 @@ export type Database = {
           id?: string
           message_template?: string
           platform?: string
-          short_code?: string | null
           title?: string
           updated_at?: string
           url?: string
@@ -89,49 +86,15 @@ export type Database = {
         }
         Relationships: []
       }
-      user_roles: {
-        Row: {
-          created_at: string
-          id: string
-          role: Database["public"]["Enums"]["user_role"] | null
-          user_id: string | null
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          role?: Database["public"]["Enums"]["user_role"] | null
-          user_id?: string | null
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          role?: Database["public"]["Enums"]["user_role"] | null
-          user_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "user_roles_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: true
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      generate_short_code: {
-        Args: {
-          length?: number
-        }
-        Returns: string
-      }
+      [_ in never]: never
     }
     Enums: {
-      user_role: "admin" | "user"
+      [_ in never]: never
     }
     CompositeTypes: {
       [_ in never]: never

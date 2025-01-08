@@ -1,4 +1,4 @@
-import { FC, useState, useEffect } from "react";
+import { FC, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -15,7 +15,6 @@ import { Loader2, Sparkles, Link as LinkIcon } from "lucide-react";
 import { MessageTemplateButtons } from "./form/MessageTemplateButtons";
 import { MESSAGE_TEMPLATES } from "./form/MessageTemplates";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 
 interface AddLinkFormProps {
   onSubmit: (linkData: any) => Promise<boolean>;
@@ -27,20 +26,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [messageTemplate, setMessageTemplate] = useState(MESSAGE_TEMPLATES.default);
   const [isLoading, setIsLoading] = useState(false);
-  const [session, setSession] = useState(null);
   const { toast } = useToast();
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,14 +44,12 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
     setIsLoading(true);
     try {
       const success = await onSubmit({
-        url: "",
+        url: "", // We still send an empty string to satisfy the database requirement
         platform: "whatsapp",
         title,
         description,
         whatsapp_number: whatsappNumber,
         message_template: messageTemplate,
-        user_id: session?.user?.id || null,
-        short_code: session?.user?.id ? title : null, // Only use title as short_code for logged-in users
       });
 
       if (success) {
@@ -121,19 +105,6 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
             </h2>
             <LinkIcon className="w-8 h-8 text-green-500" />
           </div>
-          
-          {!session && (
-            <div className="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
-              <p className="text-sm text-yellow-700 dark:text-yellow-300">
-                Anda belum login. Link yang dibuat akan menggunakan kode acak.{" "}
-                <a href="/register" className="underline font-semibold hover:text-yellow-600">
-                  Daftar sekarang
-                </a>{" "}
-                untuk membuat custom link!
-              </p>
-            </div>
-          )}
-
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="whatsapp" className="text-lg font-bold text-green-700 dark:text-green-300">
@@ -171,17 +142,15 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[100px]"
               />
             </div>
-            
-            {/* WhatsApp Message Template Section with distinct styling */}
-            <div className="rounded-xl bg-gradient-to-r from-[#8B5CF6]/10 to-[#D946EF]/10 p-6 space-y-4 border-2 border-[#8B5CF6]/20">
-              <h3 className="text-lg font-bold text-[#8B5CF6] mb-4">
+            <div className="space-y-2">
+              <Label htmlFor="template" className="text-lg font-bold text-green-700 dark:text-green-300">
                 Template Pesan
-              </h3>
+              </Label>
               <Select
                 value={messageTemplate}
                 onValueChange={setMessageTemplate}
               >
-                <SelectTrigger className="w-full text-lg border-2 border-[#8B5CF6]/20 focus:border-[#8B5CF6]/40 bg-white/50">
+                <SelectTrigger className="w-full text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500">
                   <SelectValue placeholder="Pilih template pesan" />
                 </SelectTrigger>
                 <SelectContent>
@@ -200,10 +169,9 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 id="template"
                 value={messageTemplate}
                 onChange={(e) => setMessageTemplate(e.target.value)}
-                className="text-lg border-2 border-[#8B5CF6]/20 focus:border-[#8B5CF6]/40 min-h-[120px] bg-white/50"
+                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[120px]"
               />
             </div>
-
             <Button
               type="submit"
               disabled={isLoading}
