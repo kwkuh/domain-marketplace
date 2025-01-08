@@ -36,7 +36,7 @@ export const LinkCard: FC<LinkCardProps> = ({
       <div className="flex justify-between items-start gap-2">
         <div>
           <h3 className="font-semibold text-base">{title}</h3>
-          {description && (
+          {description && description.trim() !== "" && (
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               {description}
             </p>

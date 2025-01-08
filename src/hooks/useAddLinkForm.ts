@@ -29,13 +29,20 @@ export const useAddLinkForm = (onSubmit: (linkData: any) => Promise<boolean>) =>
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title || !whatsappNumber) return;
+    if (!title || !whatsappNumber) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Mohon isi semua field yang diperlukan",
+      });
+      return;
+    }
 
     if (title.length < 5) {
       toast({
         variant: "destructive",
         title: "Link terlalu pendek",
-        description: "Link harus minimal 5 karakter",
+        description: "Nama produk harus minimal 5 karakter",
       });
       return;
     }
@@ -58,7 +65,7 @@ export const useAddLinkForm = (onSubmit: (linkData: any) => Promise<boolean>) =>
         url: "",
         platform: "whatsapp",
         title,
-        description,
+        description, // Make sure description is included here
         whatsapp_number: whatsappNumber,
         message_template: messageTemplate,
       });
