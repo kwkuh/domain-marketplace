@@ -13,13 +13,18 @@ export const useAddLinkForm = (onSubmit: (linkData: any) => Promise<boolean>) =>
   const { toast } = useToast();
 
   const checkTitleAvailability = async (title: string) => {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("marketplace_links")
       .select("title")
       .eq("title", title)
-      .single();
+      .maybeSingle();
     
-    return !data;
+    if (error) {
+      console.error("Error checking title availability:", error);
+      return false;
+    }
+    
+    return data === null; // Title is available if no data is returned
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -71,6 +76,7 @@ export const useAddLinkForm = (onSubmit: (linkData: any) => Promise<boolean>) =>
         });
       }
     } catch (error: any) {
+      console.error("Error submitting form:", error);
       const errorBody = error.body ? JSON.parse(error.body) : {};
       if (errorBody.code === "23505" || error.message?.includes("unique_title")) {
         toast({
