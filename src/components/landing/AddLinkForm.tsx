@@ -44,7 +44,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
     setIsLoading(true);
     try {
       const success = await onSubmit({
-        url: "", // We still send an empty string to satisfy the database requirement
+        url: "",
         platform: "whatsapp",
         title,
         description,
@@ -142,15 +142,17 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[100px]"
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="template" className="text-lg font-bold text-green-700 dark:text-green-300">
+            
+            {/* WhatsApp Message Template Section with distinct styling */}
+            <div className="rounded-xl bg-gradient-to-r from-[#8B5CF6]/10 to-[#D946EF]/10 p-6 space-y-4 border-2 border-[#8B5CF6]/20">
+              <h3 className="text-lg font-bold text-[#8B5CF6] mb-4">
                 Template Pesan
-              </Label>
+              </h3>
               <Select
                 value={messageTemplate}
                 onValueChange={setMessageTemplate}
               >
-                <SelectTrigger className="w-full text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500">
+                <SelectTrigger className="w-full text-lg border-2 border-[#8B5CF6]/20 focus:border-[#8B5CF6]/40 bg-white/50">
                   <SelectValue placeholder="Pilih template pesan" />
                 </SelectTrigger>
                 <SelectContent>
@@ -169,9 +171,10 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 id="template"
                 value={messageTemplate}
                 onChange={(e) => setMessageTemplate(e.target.value)}
-                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[120px]"
+                className="text-lg border-2 border-[#8B5CF6]/20 focus:border-[#8B5CF6]/40 min-h-[120px] bg-white/50"
               />
             </div>
+
             <Button
               type="submit"
               disabled={isLoading}

@@ -18,7 +18,7 @@ export const MessageTemplateButtons: FC<MessageTemplateButtonsProps> = ({
         variant="outline"
         size="icon"
         onClick={() => onFormatText("bold")}
-        className="hover:bg-green-100"
+        className="hover:bg-[#8B5CF6]/10 border-[#8B5CF6]/20 text-[#8B5CF6]"
       >
         <Bold className="h-4 w-4" />
       </Button>
@@ -27,7 +27,7 @@ export const MessageTemplateButtons: FC<MessageTemplateButtonsProps> = ({
         variant="outline"
         size="icon"
         onClick={() => onFormatText("italic")}
-        className="hover:bg-green-100"
+        className="hover:bg-[#8B5CF6]/10 border-[#8B5CF6]/20 text-[#8B5CF6]"
       >
         <Italic className="h-4 w-4" />
       </Button>
@@ -36,7 +36,7 @@ export const MessageTemplateButtons: FC<MessageTemplateButtonsProps> = ({
         variant="outline"
         size="icon"
         onClick={() => onInsertEmoji("👋")}
-        className="hover:bg-green-100"
+        className="hover:bg-[#8B5CF6]/10 border-[#8B5CF6]/20 text-[#8B5CF6]"
       >
         <Smile className="h-4 w-4" />
       </Button>
@@ -45,7 +45,7 @@ export const MessageTemplateButtons: FC<MessageTemplateButtonsProps> = ({
         variant="outline"
         size="icon"
         onClick={() => onInsertEmoji("🛍️")}
-        className="hover:bg-green-100"
+        className="hover:bg-[#8B5CF6]/10 border-[#8B5CF6]/20 text-[#8B5CF6]"
       >
         <ShoppingBag className="h-4 w-4" />
       </Button>
@@ -54,7 +54,7 @@ export const MessageTemplateButtons: FC<MessageTemplateButtonsProps> = ({
         variant="outline"
         size="icon"
         onClick={() => onInsertEmoji("👍")}
-        className="hover:bg-green-100"
+        className="hover:bg-[#8B5CF6]/10 border-[#8B5CF6]/20 text-[#8B5CF6]"
       >
         <ThumbsUp className="h-4 w-4" />
       </Button>
@@ -63,7 +63,7 @@ export const MessageTemplateButtons: FC<MessageTemplateButtonsProps> = ({
         variant="outline"
         size="icon"
         onClick={() => onInsertEmoji("❤️")}
-        className="hover:bg-green-100"
+        className="hover:bg-[#8B5CF6]/10 border-[#8B5CF6]/20 text-[#8B5CF6]"
       >
         <Heart className="h-4 w-4" />
       </Button>
@@ -72,7 +72,7 @@ export const MessageTemplateButtons: FC<MessageTemplateButtonsProps> = ({
         variant="outline"
         size="icon"
         onClick={() => onInsertEmoji("⭐")}
-        className="hover:bg-green-100"
+        className="hover:bg-[#8B5CF6]/10 border-[#8B5CF6]/20 text-[#8B5CF6]"
       >
         <Star className="h-4 w-4" />
       </Button>
