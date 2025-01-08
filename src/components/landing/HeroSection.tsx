@@ -12,7 +12,7 @@ export const HeroSection: FC = () => {
         </div>
       </div>
       <div className="relative">
-        <h1 className="text-4xl md:text-7xl font-black mb-6 bg-gradient-to-r from-[#8B5CF6] via-[#D946EF] to-[#8B5CF6] bg-clip-text text-transparent drop-shadow-xl animate-text">
+        <h1 className="text-4xl md:text-7xl font-black mb-6 bg-gradient-to-r from-[#8B5CF6] via-[#D946EF] to-[#8B5CF6] bg-clip-text text-transparent drop-shadow-xl animate-text tracking-normal">
           Selamat Datang di jual.in
         </h1>
         <div className="absolute inset-0 blur-xl opacity-30 bg-gradient-to-r from-[#8B5CF6] via-[#D946EF] to-[#8B5CF6] -z-10"></div>
