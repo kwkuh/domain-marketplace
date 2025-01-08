@@ -12,6 +12,7 @@ export type Database = {
       marketplace_links: {
         Row: {
           created_at: string
+          description: string
           id: string
           message_template: string
           platform: string
@@ -23,6 +24,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          description?: string
           id?: string
           message_template?: string
           platform: string
@@ -34,6 +36,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          description?: string
           id?: string
           message_template?: string
           platform?: string

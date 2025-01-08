@@ -30,6 +30,7 @@ export const LinksDisplay: FC<LinksDisplayProps> = ({ links }) => {
               url={link.url}
               whatsapp_number={link.whatsapp_number}
               message_template={link.message_template}
+              description={link.description}
             />
           </div>
         ))}

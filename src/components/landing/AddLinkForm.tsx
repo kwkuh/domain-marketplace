@@ -22,6 +22,7 @@ interface AddLinkFormProps {
 
 export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
   const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [messageTemplate, setMessageTemplate] = useState(MESSAGE_TEMPLATES.default);
   const [isLoading, setIsLoading] = useState(false);
@@ -46,12 +47,14 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
         url: "", // We still send an empty string to satisfy the database requirement
         platform: "whatsapp",
         title,
+        description,
         whatsapp_number: whatsappNumber,
         message_template: messageTemplate,
       });
 
       if (success) {
         setTitle("");
+        setDescription("");
         setWhatsappNumber("");
         setMessageTemplate(MESSAGE_TEMPLATES.default);
         toast({
@@ -117,7 +120,7 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
             </div>
             <div className="space-y-2">
               <Label htmlFor="title" className="text-lg font-bold text-green-700 dark:text-green-300">
-                Link yang kamu inginkan (minimal 5 karakter)
+                Nama Produk (minimal 5 karakter)
               </Label>
               <Input
                 id="title"
@@ -125,6 +128,18 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="description" className="text-lg font-bold text-green-700 dark:text-green-300">
+                Deskripsi Produk
+              </Label>
+              <Textarea
+                id="description"
+                placeholder="Deskripsi lengkap produk Anda"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="text-lg border-2 border-green-100 dark:border-green-800 focus:border-green-500 min-h-[100px]"
               />
             </div>
             <div className="space-y-2">
