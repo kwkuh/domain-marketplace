@@ -35,11 +35,11 @@ const AdminLogin = () => {
         if (session) {
           console.log('Checking role for user:', session.user.id);
           
-          const { data: userRole, error: roleError } = await supabase
+          const { data: userRoles, error: roleError } = await supabase
             .from('user_roles')
             .select('role')
             .eq('user_id', session.user.id)
-            .maybeSingle();
+            .single();
 
           if (roleError) {
             console.error('Error fetching user role:', roleError);
@@ -47,15 +47,15 @@ const AdminLogin = () => {
             return;
           }
 
-          console.log('User role data:', userRole);
+          console.log('User role data:', userRoles);
 
-          if (!userRole) {
+          if (!userRoles) {
             setError("Anda tidak memiliki peran yang ditentukan.");
             await supabase.auth.signOut();
             return;
           }
 
-          if (userRole.role === 'admin') {
+          if (userRoles.role === 'admin') {
             navigate('/admin/dashboard');
           } else {
             setError("Anda tidak memiliki akses admin.");
