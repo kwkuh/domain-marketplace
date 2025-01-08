@@ -16,6 +16,8 @@ const AdminLogin = () => {
     switch (errorCode) {
       case "Invalid login credentials":
         return "Email atau password salah. Silakan coba lagi.";
+      case "Email not allowed":
+        return "Hanya email dengan domain @jual.in yang diperbolehkan mendaftar.";
       default:
         return `Terjadi kesalahan: ${error.message}`;
     }
@@ -72,6 +74,7 @@ const AdminLogin = () => {
       }
     };
 
+    // Set up auth state change listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (event === 'SIGNED_IN') {
         checkAdminStatus();
@@ -90,6 +93,11 @@ const AdminLogin = () => {
     };
   }, [navigate]);
 
+  // Custom email validator for @jual.in domain
+  const validateEmail = (email: string) => {
+    return email.endsWith('@jual.in');
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 pt-16">
       <div className="container max-w-md mx-auto p-4 animate-fade-up">
@@ -100,7 +108,7 @@ const AdminLogin = () => {
             </div>
             <h1 className="text-2xl font-bold text-primary mb-2">Admin Login</h1>
             <p className="text-muted-foreground">
-              Masuk ke dashboard admin jual.in
+              Masuk atau daftar ke dashboard admin jual.in
             </p>
           </div>
 
@@ -125,7 +133,27 @@ const AdminLogin = () => {
             }}
             view="sign_in"
             theme="light"
+            showLinks={true}
             providers={[]}
+            redirectTo={window.location.origin + '/admin/dashboard'}
+            localization={{
+              variables: {
+                sign_in: {
+                  email_label: 'Email',
+                  password_label: 'Password',
+                  button_label: 'Masuk',
+                  loading_button_label: 'Masuk...',
+                  link_text: 'Sudah punya akun? Masuk',
+                },
+                sign_up: {
+                  email_label: 'Email',
+                  password_label: 'Password',
+                  button_label: 'Daftar',
+                  loading_button_label: 'Daftar...',
+                  link_text: 'Belum punya akun? Daftar',
+                },
+              },
+            }}
           />
         </div>
       </div>
