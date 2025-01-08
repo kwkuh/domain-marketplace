@@ -5,7 +5,6 @@ import { ThemeSupa } from "@supabase/auth-ui-shared";
 import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { LogIn } from "lucide-react";
-import { toast } from "@/hooks/use-toast";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -23,19 +22,20 @@ const AdminLogin = () => {
         }
 
         if (session) {
-          const { data: userRoles, error: rolesError } = await supabase
+          // First, get the user's role
+          const { data: userRole, error: roleError } = await supabase
             .from('user_roles')
             .select('role')
             .eq('user_id', session.user.id)
-            .maybeSingle();
+            .single();
 
-          if (rolesError) {
-            console.error('Error fetching user role:', rolesError);
+          if (roleError) {
+            console.error('Error fetching user role:', roleError);
             setError("Terjadi kesalahan saat memeriksa peran pengguna.");
             return;
           }
 
-          if (userRoles?.role === 'admin') {
+          if (userRole?.role === 'admin') {
             navigate('/admin/dashboard');
           } else {
             setError("Anda tidak memiliki akses admin.");
@@ -66,15 +66,6 @@ const AdminLogin = () => {
       subscription.unsubscribe();
     };
   }, [navigate]);
-
-  const handleError = (error: any) => {
-    console.error('Auth error:', error);
-    if (error.message.includes('Invalid login credentials')) {
-      setError("Email atau password salah. Silakan coba lagi.");
-    } else {
-      setError("Terjadi kesalahan saat login. Silakan coba lagi.");
-    }
-  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-gray-50 pt-16">
