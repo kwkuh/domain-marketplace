@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { MESSAGE_TEMPLATES } from "@/components/landing/form/MessageTemplates";
+import { supabase } from "@/integrations/supabase/client";
 
 export const useAddLinkForm = (onSubmit: (linkData: any) => Promise<boolean>) => {
   const [title, setTitle] = useState("");
@@ -10,6 +11,16 @@ export const useAddLinkForm = (onSubmit: (linkData: any) => Promise<boolean>) =>
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const { toast } = useToast();
+
+  const checkTitleAvailability = async (title: string) => {
+    const { data } = await supabase
+      .from("marketplace_links")
+      .select("title")
+      .eq("title", title)
+      .single();
+    
+    return !data;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,6 +37,18 @@ export const useAddLinkForm = (onSubmit: (linkData: any) => Promise<boolean>) =>
 
     setIsLoading(true);
     try {
+      // Check if title is available before submitting
+      const isTitleAvailable = await checkTitleAvailability(title);
+      if (!isTitleAvailable) {
+        toast({
+          variant: "destructive",
+          title: "Nama produk sudah digunakan",
+          description: "Silakan gunakan nama produk yang lain",
+        });
+        setIsLoading(false);
+        return;
+      }
+
       const success = await onSubmit({
         url: "",
         platform: "whatsapp",
