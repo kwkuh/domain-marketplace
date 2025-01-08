@@ -66,7 +66,8 @@ export const AddLinkForm: FC<AddLinkFormProps> = ({ onSubmit }) => {
         });
       }
     } catch (error: any) {
-      if (error.message?.includes("unique_title")) {
+      const errorBody = error.body ? JSON.parse(error.body) : {};
+      if (errorBody.code === "23505" || error.message?.includes("unique_title")) {
         toast({
           variant: "destructive",
           title: "Nama produk sudah digunakan",
