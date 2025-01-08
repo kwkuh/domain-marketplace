@@ -12,19 +12,32 @@ const AdminLogin = () => {
 
   useEffect(() => {
     const checkAdminStatus = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
-        const { data: roles } = await supabase
-          .from('user_roles')
-          .select('role')
-          .eq('user_id', session.user.id)
-          .single();
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+          const { data: userRoles, error: rolesError } = await supabase
+            .from('user_roles')
+            .select('role')
+            .eq('user_id', session.user.id)
+            .maybeSingle();
 
-        if (roles?.role === 'admin') {
-          navigate('/admin/dashboard');
-        } else {
-          setError("Anda tidak memiliki akses admin.");
+          if (rolesError) {
+            console.error('Error fetching user role:', rolesError);
+            setError("Terjadi kesalahan saat memeriksa peran pengguna.");
+            return;
+          }
+
+          if (userRoles?.role === 'admin') {
+            navigate('/admin/dashboard');
+          } else {
+            setError("Anda tidak memiliki akses admin.");
+            // Sign out if not admin
+            await supabase.auth.signOut();
+          }
         }
+      } catch (err) {
+        console.error('Error in checkAdminStatus:', err);
+        setError("Terjadi kesalahan saat memeriksa status admin.");
       }
     };
 
