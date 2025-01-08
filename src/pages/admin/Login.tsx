@@ -5,10 +5,21 @@ import { ThemeSupa } from "@supabase/auth-ui-shared";
 import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { LogIn } from "lucide-react";
+import { AuthError } from "@supabase/supabase-js";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
   const [error, setError] = useState<string>("");
+
+  const getErrorMessage = (error: AuthError) => {
+    const errorCode = error.message;
+    switch (errorCode) {
+      case "Invalid login credentials":
+        return "Email atau password salah. Silakan coba lagi.";
+      default:
+        return `Terjadi kesalahan: ${error.message}`;
+    }
+  };
 
   useEffect(() => {
     const checkAdminStatus = async () => {
@@ -17,7 +28,7 @@ const AdminLogin = () => {
         
         if (sessionError) {
           console.error('Session error:', sessionError);
-          setError("Terjadi kesalahan saat memeriksa sesi.");
+          setError(getErrorMessage(sessionError));
           return;
         }
 
@@ -53,11 +64,14 @@ const AdminLogin = () => {
         }
       } catch (err) {
         console.error('Error in checkAdminStatus:', err);
-        setError("Terjadi kesalahan saat memeriksa status admin.");
+        if (err instanceof AuthError) {
+          setError(getErrorMessage(err));
+        } else {
+          setError("Terjadi kesalahan yang tidak diketahui.");
+        }
       }
     };
 
-    // Set up auth state change listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (event === 'SIGNED_IN') {
         checkAdminStatus();
