@@ -28,11 +28,13 @@ export const LinkCard: FC<LinkCardProps> = ({
     window.open(whatsappUrl, "_blank");
   };
 
+  const displayLink = displayUrl || `jual.in/${title}`;
+
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-4 space-y-3">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border p-3 space-y-2">
       <div className="flex justify-between items-start gap-2">
         <div>
-          <h3 className="font-semibold text-lg">{title}</h3>
+          <h3 className="font-semibold text-base">{title}</h3>
           {description && (
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               {description}
@@ -44,11 +46,11 @@ export const LinkCard: FC<LinkCardProps> = ({
             rel="noopener noreferrer"
             className="text-sm text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300"
           >
-            {displayUrl || url}
+            {displayLink}
           </a>
         </div>
         <div className="flex gap-2">
-          <CopyLinkButton url={url} />
+          <CopyLinkButton link={url} />
           <Button
             variant="outline"
             size="sm"
