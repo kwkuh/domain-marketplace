@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Header } from "@/components/Header";
@@ -25,7 +25,9 @@ const Index = () => {
 
       if (error) throw error;
 
-      setLinks([...(data || []), ...links]);
+      if (data) {
+        setLinks([data[0], ...links]);
+      }
       return true;
     } catch (error) {
       throw error;
@@ -38,8 +40,8 @@ const Index = () => {
       <div className="flex-grow bg-gradient-to-b from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20">
         <HeroSection />
         <AddLinkForm onSubmit={handleAddLink} />
-        <RecentLinks />
         <LinksDisplay links={links} />
+        <RecentLinks key={links.length} />
         <FeaturesSection />
         <FooterSection />
       </div>

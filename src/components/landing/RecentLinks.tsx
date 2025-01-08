@@ -22,6 +22,30 @@ export const RecentLinks: FC = () => {
     };
 
     fetchRecentLinks();
+
+    // Subscribe to real-time changes
+    const channel = supabase
+      .channel('schema-db-changes')
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'marketplace_links'
+        },
+        (payload) => {
+          setLinks(currentLinks => {
+            const newLink = payload.new;
+            const updatedLinks = [newLink, ...currentLinks].slice(0, 5);
+            return updatedLinks;
+          });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   if (isLoading) return null;
@@ -39,7 +63,7 @@ export const RecentLinks: FC = () => {
       <div className="grid gap-3 max-w-xl mx-auto">
         {links.map((link, index) => (
           <div
-            key={index}
+            key={link.id}
             className="animate-fade-up"
             style={{ animationDelay: `${index * 0.1}s` }}
           >
@@ -48,6 +72,7 @@ export const RecentLinks: FC = () => {
               url={link.url}
               whatsapp_number={link.whatsapp_number}
               message_template={link.message_template}
+              description={link.description}
             />
           </div>
         ))}

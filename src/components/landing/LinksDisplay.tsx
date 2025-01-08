@@ -10,18 +10,18 @@ export const LinksDisplay: FC<LinksDisplayProps> = ({ links }) => {
   if (links.length === 0) return null;
 
   return (
-    <section className="py-12 md:py-20 container mx-auto px-4">
-      <div className="flex items-center justify-center space-x-2 mb-8">
+    <section className="py-6 container mx-auto px-4">
+      <div className="flex items-center justify-center space-x-2 mb-3">
         <Sparkles className="w-6 h-6 text-green-500" />
-        <h2 className="text-2xl md:text-3xl font-black bg-gradient-to-r from-green-600 to-green-400 bg-clip-text text-transparent">
+        <h2 className="text-2xl font-black bg-gradient-to-r from-green-600 to-green-400 bg-clip-text text-transparent">
           Link Produk Anda
         </h2>
         <Sparkles className="w-6 h-6 text-green-500" />
       </div>
-      <div className="grid gap-6 max-w-2xl mx-auto">
+      <div className="grid gap-3 max-w-xl mx-auto">
         {links.map((link, index) => (
           <div
-            key={index}
+            key={link.id}
             className="animate-fade-up animate-once"
             style={{ animationDelay: `${index * 0.1}s` }}
           >
