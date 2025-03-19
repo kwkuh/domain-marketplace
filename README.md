@@ -1,69 +1,64 @@
-# Welcome to your Lovable project
+# Jual.in  
 
-## Project info
+Aplikasi web modern untuk membuat dan membagikan koleksi tautan yang dipersonalisasi, mirip dengan LinkTree tetapi dengan fitur lebih canggih dan desain **neo-brutalism** yang berani.  
 
-**URL**: https://lovable.dev/projects/477d3187-2b10-4370-9b3d-899b855d47ca
+## 🚀 Fitur  
 
-## How can I edit this code?
+### Fitur Utama  
+- **Buat Tautan Custom**: Tambahkan tautan dengan judul dan deskripsi  
+- **Kelola Tautan**: Edit dan hapus tautan dengan mudah  
+- **Validasi Tautan**: Sistem otomatis memeriksa keabsahan URL  
+- **Validasi Judul**: Peringatan jika judul kurang dari 5 karakter  
+- **Pratinjau Tautan**: Tampilkan tampilan akhir sebelum dibagikan  
+- **QR Code Otomatis**: Buat QR code untuk setiap koleksi tautan  
+- **Salin ke Clipboard**: Satu klik untuk menyalin tautan unik kamu  
 
-There are several ways of editing your application.
+### Pengalaman Pengguna  
+- **Desain Responsif**: Optimal di semua perangkat (mobile, tablet, desktop)  
+- **UI Neo-Brutalism**: Desain kontras tinggi dengan elemen visual kuat  
+- **Animasi Halus**: Efek transisi yang modern dan interaktif  
+- **Validasi Formulir**: Umpan balik instan saat input tidak valid  
+- **Navigasi Intuitif**: Alur penggunaan yang simpel dan jelas  
 
-**Use Lovable**
+### Fitur Teknis  
+- **Dukungan PWA**: Bisa diinstal sebagai Progressive Web App  
+- **Performa Cepat**: Optimasi untuk loading super cepat  
+- **SEO-Friendly**: Metadata yang mendukung pencarian Google  
+- **Error Handling**: Sistem deteksi dan notifikasi error yang jelas  
+- **Aksesibilitas**: Desain sesuai standar WCAG untuk pengalaman inklusif  
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/477d3187-2b10-4370-9b3d-899b855d47ca) and start prompting.
+## 💻 Teknologi  
 
-Changes made via Lovable will be committed automatically to this repo.
+### Frontend  
+- **React** – Library UI modern  
+- **TypeScript** – Bahasa yang lebih aman dan scalable  
+- **Vite** – Tooling frontend generasi terbaru  
+- **Tailwind CSS** – Framework CSS utility-first  
+- **Shadcn UI** – Komponen UI berkualitas tinggi  
+- **Lucide Icons** – Ikon yang simpel dan konsisten  
+- **React Hook Form** – Pengelolaan dan validasi formulir  
+- **Zod** – Validasi skema input  
+- **React Router** – Navigasi client-side yang cepat  
 
-**Use your preferred IDE**
+### Manajemen State  
+- **React Context API** – Pengelolaan state aplikasi  
+- **Local Storage** – Menyimpan preferensi dan data pengguna  
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Build & Development  
+- **ESLint** – Standarisasi dan kualitas kode  
+- **Prettier** – Format kode otomatis  
+- **TypeScript** – Type checking statis  
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Deployment  
+- **GitHub** – Repositori dan versi kontrol  
+- **Lovable Platform** – Hosting dan deployment aplikasi  
 
-Follow these steps:
+## 🔧 Instalasi & Setup  
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+1. Clone repositori:  
+```bash
+git clone https://github.com/yourusername/jual.in.git
+cd jual.in
 ```
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with .
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/477d3187-2b10-4370-9b3d-899b855d47ca) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+---  
