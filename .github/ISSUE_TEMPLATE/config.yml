@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Security vulnerability
+    url: https://github.com/kwkuh/domain-marketplace/blob/main/SECURITY.md
+    about: Please email soeharyo@gmail.com instead of opening a public issue.
+  - name: 💬 Question / discussion
+    url: https://github.com/kwkuh/domain-marketplace/discussions
+    about: For questions, ideas, or just saying hi.

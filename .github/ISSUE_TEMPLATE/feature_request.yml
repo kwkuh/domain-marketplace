@@ -1,0 +1,50 @@
+name: 💡 Feature request
+description: Suggest a new feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the *user* problem, not the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What should happen? Mockups / examples welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What else did you think about, and why didn't it work?
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - Storefront (public-facing pages)
+        - Admin / seller dashboard
+        - WHOIS / RDAP integration
+        - Search / filtering
+        - SEO / sitemap
+        - Auth / multi-tenant
+        - Developer experience (DX)
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: philosophy
+    attributes:
+      label: Project philosophy check
+      description: See [CONTRIBUTING.md](../CONTRIBUTING.md). Confirm your proposal aligns.
+      options:
+        - label: Doesn't require a paid external API
+          required: true
+        - label: Doesn't add a required AI dependency
+          required: true
+        - label: Works on a $5 VPS
+          required: true
